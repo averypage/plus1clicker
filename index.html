@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+	  <!-- Basic -->
+    <title>+1 Clicker</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="title" content="+1 Clicker">
+    <meta name="description" content="Levels. Prestige. Mastery. Incremental progression without unnecessary complexity.">
+    <meta name="keywords" content="incremental game, clicker game, idle game, prestige, levels, mastery, browser game, progression game, +1 clicker">
+    <meta name="author" content="+1 Clicker">
+    <meta name="theme-color" content="#A8FF60">
+
+    <!-- Open Graph / Discord -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="+1 Clicker">
+    <meta property="og:title" content="+1 Clicker">
+    <meta property="og:description" content="Levels. Prestige. Mastery. Incremental progression without unnecessary complexity.">
+    <meta property="og:url" content="stalica.net">
+    <meta property="og:image" content="https://stalica.net/clickerlogo.png">
+    <meta property="og:image:alt" content="+1 Clicker Logo">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="+1 Clicker">
+    <meta name="twitter:description" content="Levels. Prestige. Mastery. Incremental progression without unnecessary complexity.">
+    <meta name="twitter:image" content="https://stalica.net/clickerlogo.png">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/clickerlogo.png">
+    <link rel="apple-touch-icon" href="/clickerlogo.png">
+
+    <!-- Mobile -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="+1 Clicker">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <!-- Optional -->
+    <meta name="robots" content="index, follow">
+    <title>+1 Clicker</title>
+    <style>
+      :root{
+      --bg:#06070d;
+      --bg-2:#0a0c14;
+      --panel:#121521;
+      --panel-2:#171b2b;
+      --panel-3:#1c2135;
+      --line:#23283f;
+      --line-strong:#323958;
+      --text:#f2f4ff;
+      --muted:#9aa3c7;
+      --dim:#6b7396;
+      --click:#a8ff6a;
+      --click-2:#5fd92b;
+      --level:#b9c2e6;
+      --prestige:#ff78ca;
+      --super:#b98aff;
+      --honor:#ffd77a;
+      --heat:#ff5454;
+      --rebirth:#ff5b5b;
+      --diamond:#7ed0ff;
+      --challenge:#ffce3a;
+      --good:#b6ff8c;
+      --bad:#ff8383;
+      --radius-xl:24px;
+      --radius-lg:18px;
+      --radius-md:14px;
+      --radius-sm:11px;
+      --shadow:0 16px 50px rgba(0,0,0,.45);
+      --shadow-soft:0 8px 28px rgba(0,0,0,.30);
+      --max-w:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% -10%, rgba(168,255,106,.055), transparent 60%),
+        radial-gradient(900px 600px at 90% -5%, rgba(185,138,255,.06), transparent 55%),
+        linear-gradient(180deg, #07080f 0%, #05060b 100%);
+      font:15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{border:0;cursor:pointer;background:none}
+    a{color:#cfe1ff}
+    .wrap{width:min(var(--max-w), calc(100% - 32px));margin:auto}
+
+    /* Top bar */
+    .top{
+      position:sticky;top:0;z-index:40;
+      background:rgba(7,8,15,.82);
+      backdrop-filter:blur(18px) saturate(1.2);
+      border-bottom:1px solid var(--line);
+    }
+    .brand{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 8px}
+    .brandLine{display:flex;align-items:center;gap:14px;width:100%;justify-content:space-between}
+    .logo{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:#dfe5ff}
+    .logo b{color:var(--click)}
+    .pill{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);padding:8px 12px;color:var(--muted);font-size:12px}
+    .pill:empty{display:none}
+
+    /* Stats bar */
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+      gap:10px;
+      padding:4px 0 14px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.022));
+      border-radius:16px;
+      padding:11px 13px;
+      min-width:0;
+      box-shadow:var(--shadow-soft);
+    }
+    .stat .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+    .stat .v{font-size:20px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+    .stat .v strong{font-weight:850}
+    .click{color:var(--click)}
+    .level{color:var(--level)}
+    .prestige{color:var(--prestige)}
+    .super{color:var(--super)}
+    .honor{color:var(--honor)}
+    .heat{color:var(--heat)}
+    .rebirth{color:var(--rebirth)}
+    .diamond{color:var(--diamond)}
+    .challenge{color:var(--challenge)}
+
+    /* Layout */
+    main{padding:22px 0 44px}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:18px}
+    .card{
+      border:1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;font-weight:700}
+    .big{font-size:clamp(34px, 6.5vw, 70px);font-weight:900;letter-spacing:-.045em;margin:2px 0 8px}
+    .sub{color:var(--muted);max-width:66ch}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .sep{height:1px;background:var(--line);margin:16px 0}
+
+    /* Buttons */
+    .btn{
+      border:1px solid var(--line-strong);
+      background:#e9ecff;
+      color:#0a0d18;
+      border-radius:14px;
+      padding:12px 16px;
+      font-weight:800;
+      letter-spacing:.03em;
+      transition:transform .12s ease, filter .12s ease, background .12s ease, border-color .12s ease;
+      box-shadow:0 6px 18px rgba(0,0,0,.18);
+    }
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.15);box-shadow:0 0 12px var(--line-strong)}
+    .btn:active{transform:translateY(1px) scale(.99)}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none;box-shadow:none}
+    .btn.dark{background:#161a2a;color:#eaf0ff;border-color:#2a304b}
+    .btn.ghost{background:transparent;color:#d5dcff;border-color:#2a304b}
+    .btn.clickBtn{
+      background:linear-gradient(135deg, #d3ffba, var(--click));
+      color:#092100; border-color:rgba(168,255,106,.4);
+      min-height:52px; font-size:15.5px;
+    }
+    .btn.prestigeBtn{background:linear-gradient(135deg, #ffd5ef, var(--prestige)); color:#1a0012; border-color:rgba(255,120,202,.35)}
+    .btn.superBtn{background:linear-gradient(135deg, #e6d3ff, var(--super)); color:#16002b; border-color:rgba(185,138,255,.35)}
+    .btn.heatBtn{background:linear-gradient(135deg, #ffc7ba, var(--heat)); color:#2b0000; border-color:rgba(255,84,84,.35)}
+    .btn.rebirthBtn{background:linear-gradient(135deg, #ffc8c8, var(--rebirth)); color:#2b0000}
+    .btn.diamondBtn{background:linear-gradient(135deg, #c8eaff, var(--diamond)); color:#001828}
+    .btn.challengeBtn{background:linear-gradient(135deg, #fff0b8, var(--challenge)); color:#241a00}
+
+    /* Tabs */
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+      position:sticky; top:118px; z-index:30;
+      padding:10px 0 12px;
+      background:linear-gradient(180deg, rgba(6,7,13,.95), rgba(6,7,13,.75));
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid transparent;
+    }
+    .tab{
+      border:1px solid var(--line);
+      background:#12162a;
+      color:#c9d2f8;
+      border-radius:999px;
+      padding:11px 16px;
+      font-weight:800;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      font-size:12.5px;
+      transition:.15s;
+    }
+    .tab:hover{border-color:var(--line-strong); background:#171c34}
+    .tab.active{background:#f1f3ff;color:#0b0e1a;border-color:#f1f3ff}
+    .tab.challengeTab{border-color:rgba(255,206,58,.38); color:#ffe08a}
+    .tab.challengeTab.active{background:var(--challenge); color:#1b1400; border-color:var(--challenge)}
+
+    .pane{display:none; animation:fadeIn .18s ease}
+    .pane.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+    /* Grids */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .grid.two{grid-template-columns:repeat(2,1fr)}
+
+    /* Upgrade cards */
+    .upgrade{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.018));
+      padding:15px;
+      display:flex; flex-direction:column; gap:10px; min-height:164px;
+      transition:border-color .15s, background .15s;
+    }
+    .upgrade:hover{border-color:#333b5e}
+    .upgrade.maxed{border-color:rgba(168,255,106,.38); background:linear-gradient(180deg, rgba(168,255,106,.062), rgba(255,255,255,.018))}
+    .uhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .uname{font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+    .udesc{color:var(--muted);font-size:13.5px;min-height:34px}
+    .meta{display:flex;gap:7px;flex-wrap:wrap}
+    .tag{
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:5px 10px;
+      background:rgba(255,255,255,.035);
+      font-size:12px; color:#d8deff;
+    }
+    .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+    /* Section headers */
+    .sectionTitle{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 12px;flex-wrap:wrap}
+    .sectionTitle h2{margin:0;font-size:17px;letter-spacing:.09em;text-transform:uppercase}
+    .small{font-size:12.5px;color:var(--muted)}
+    .notice{border:1px solid var(--line);background:rgba(255,255,255,.032);border-radius:14px;padding:12px 14px;color:#cbd2f2}
+
+    /* Console */
+    .console{
+      font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background:#070914;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      min-height:260px; max-height:410px; overflow:auto;
+      font-size:12.5px;
+    }
+    .log{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07);color:#d1d7f3}
+    .log b{color:white}
+
+    /* Milestones / stats */
+    .milestone{border:1px solid var(--line);background:rgba(255,255,255,.028);border-radius:14px;padding:12px}
+    .milestone.done{border-color:rgba(255,120,120,.45); background:rgba(255,84,84,.062)}
+
+    /* Settings */
+    .settingsGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .setting{
+      border:1px solid var(--line);border-radius:14px;padding:13px;
+      background:rgba(255,255,255,.028);
+      display:flex;gap:12px;justify-content:space-between;align-items:center;
+    }
+    .switch{width:50px;height:28px;border-radius:999px;border:1px solid #353d60;background:#1b2035;position:relative;flex:none;transition:.18s}
+    .switch:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#7680aa;left:3px;top:2px;transition:.18s}
+    .switch.on{background:#eaf0ff}
+    .switch.on:after{left:24px;background:#12162a}
+
+    .input{width:100%;background:#080a14;border:1px solid var(--line);border-radius:12px;padding:12px;color:#fff}
+    .link{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+    /* Utilities */
+    .hidden,[hidden]{display:none !important}
+    .bracket{color:#3a4164}
+    .mobileMenu{display:none;border:1px solid var(--line);background:#151a2e;color:#fff;border-radius:12px;padding:10px 13px;font-weight:850;letter-spacing:.07em}
+    .drawerOverlay{display:none}
+    .shopWallet{font-weight:800;color:var(--muted)}
+    .shopWallet:empty{display:none}
+
+    /* Currencies block */
+    .currencies{display:flex;flex-wrap:wrap;gap:8px}
+
+    /* Tooltips */
+    .tip{position:relative;border-bottom:1px dotted currentColor;cursor:help}
+    .tip:after{
+      content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);
+      transform:translateX(-50%) translateY(4px);width:min(270px,82vw);
+      padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+      background:#0b0e1c;color:#fff;box-shadow:var(--shadow);
+      font-size:12px;line-height:1.4;text-transform:none;letter-spacing:0;
+      opacity:0;pointer-events:none;transition:.15s;z-index:120;
+    }
+    .tip:hover:after,.tip:focus:after{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    .top.unsticky{position:relative}
+    .high-contrast{--line:#495079;--muted:#d6dcff;--text:#ffffff}
+    .no-glow .btn:hover{filter:none}
+    .dense-stats .stats{gap:6px}
+    .dense-stats .stat{padding:8px 10px;border-radius:12px}
+
+    .foldBtn{padding:8px 12px;font-size:12px}
+    .fold-body.folded{display:none !important}
+
+    /* Hardmode / Challenge body states */
+    .hard-active .hero .card:first-child{
+      border-color:rgba(255,84,84,.7);
+      background:linear-gradient(180deg, rgba(30,10,10,.95), rgba(60,20,20,.85));
+      box-shadow:0 22px 70px rgba(255,40,40,.22);
+    }
+    .hard-active .hero .card:first-child .title,
+    .hard-active .hero .card:first-child .sub {
+      color: #ff9999;
+    }
+    .hard-active .hero .card:first-child .big {
+      text-shadow: 0 0 20px rgba(255,0,0,0.4);
+    }
+    .hard-active .hero .card:first-child:after {
+      content: "HARDMODE ACTIVE";
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 9px;
+      font-weight: 900;
+      color: rgba(255,84,84,0.6);
+      letter-spacing: 0.2em;
+    }
+    .challenge-active .hero .card:first-child{
+      border-color:rgba(255,206,58,.55);
+      background:linear-gradient(180deg, rgba(255,206,58,.058), rgba(255,255,255,.018));
+      box-shadow:0 18px 60px rgba(255,206,58,.13)
+    }
+
+    .setting select{background:#0b0f1d;border:1px solid var(--line);border-radius:10px;padding:8px;color:#fff}
+
+    /* Modal */
+    .modalOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;align-items:center;justify-content:center;padding:18px}
+    .modalOverlay.show{display:flex}
+    .modal{border:1px solid var(--line);background:#121526;border-radius:22px;padding:22px;max-width:470px;width:100%;box-shadow:var(--shadow)}
+    .modal h3{margin:0 0 10px}
+    .modal .actions{margin-top:16px}
+
+    /* Animations toggle */
+    .no-anim *, .no-anim :before, .no-anim *:after { animation:none !important; transition:none !important }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px){
+      .hero{grid-template-columns:1fr 1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 900px){
+      .hero,.grid,.grid.two,.settingsGrid{grid-template-columns:1fr}
+      .stats{grid-template-columns:repeat(3,1fr)}
+      .tabs{top:128px;overflow:auto;scrollbar-width:none}
+      .tabs::-webkit-scrollbar{display:none}
+      .tab{white-space:nowrap}
+    }
+    /* Tablet / small laptop */
+    @media (max-width: 760px){
+      .wrap{width:min(var(--max-w), calc(100% - 22px))}
+      .brand{flex-direction:column;align-items:stretch;padding:10px 0 6px}
+      .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+      .stat .v{font-size:18px}
+      .card{padding:16px;border-radius:20px}
+      .hero{gap:12px}
+      .tabs{position:sticky;top:116px}
+      main{padding-top:14px}
+    }
+    /* Phone */
+    @media (max-width: 640px){
+      .mobileMenu{display:inline-flex;align-items:center;gap:9px}
+      .mobileMenu:before{content:"";width:18px;height:12px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;box-shadow:0 5px 0 currentColor}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .stat{padding:10px 11px;border-radius:13px}
+      .stat .v{font-size:17px}
+      /* Drawer tabs */
+      .tabs{
+        position:fixed !important; top:0 !important; left:0; bottom:0; right:auto;
+        width:min(330px, 88vw); height:100vh;
+        flex-direction:column; align-items:stretch; gap:8px;
+        padding:calc(env(safe-area-inset-top) + 18px) 14px 18px;
+        background:rgba(8,10,20,.985);
+        border-right:1px solid var(--line);
+        transform:translateX(-105%);
+        transition:transform .22s ease;
+        overflow:auto;
+        z-index:60;
+      }
+      .tabs.open{transform:translateX(0)}
+      .tabs:before{content:"+1 CLICKER";font-weight:900;letter-spacing:.14em;color:#dde3ff;padding:6px 4px 10px;font-size:13px}
+      .tab{width:100%;text-align:left;border-radius:14px;padding:14px}
+      .drawerOverlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.56);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}
+      .drawerOverlay.show{opacity:1;pointer-events:auto}
+      .hero{grid-template-columns:1fr}
+      .big{font-size:clamp(36px, 11vw, 56px)}
+      .actions .btn{flex:1 1 140px}
+      .console{min-height:200px;max-height:300px}
+      main{padding-bottom:34px}
+    }
+    @media (max-width: 440px){
+      .stats{grid-template-columns:1fr 1fr}
+      .btn{padding:11px 13px}
+      .actions{gap:8px}
+      .actions .btn{flex:1 1 100%}
+      .setting{flex-direction:column;align-items:flex-start}
+    }
+    /* Very small */
+    @media (max-width: 380px){
+      .stats{grid-template-columns:1fr}
+    }
+
+    /* Compact mode support */
+    .compact .upgrade{min-height:0;padding:12px}
+    .compact .card{padding:15px}
+    </style>
+  </head>
+  <body class="anim">
+    <header class="top">
+      <div class="wrap">
+        <div class="brand">
+          <div class="brandLine">
+            <div class="logo">+1 Clicker</div>
+            <button id="menuBtn" class="mobileMenu" aria-label="Open menu">
+              MENU
+            </button>
+          </div>
+          <div id="minorStats" class="pill" hidden=""></div>
+        </div>
+        <div id="statBar" class="stats"><div class="stat"><div class="k">Clicks</div><div class="v"><strong><span class="bracket">[</span><span class="click">⚬ 53M</span><span class="bracket">]</span></strong></div></div><div class="stat"><div class="k">Levels</div><div class="v"><strong><span class="bracket">[</span><span class="level">LV 105/240</span><span class="bracket">]</span></strong></div></div></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="card">
+          <div class="title">Current run</div>
+          <div class="big">
+            <span class="click">⚬</span> <span id="bigClicks">53M</span>
+          </div>
+          <div class="sub" id="gainLine">Auto Interval: 50ms. Single click gain: <b class="click">⚬ 106</b>.</div>
+          <div class="actions">
+            <button class="btn clickBtn" id="manualClick">Manual +1</button>
+            <button class="btn dark" id="buyLevel">Buy level</button>
+          </div>
+          <div id="comboBox" class="comboBox" style="display: none;">
+            <b class="honor">Combo active</b>
+            <div class="small" id="comboText"></div>
+            <div id="comboKeys" class="comboKeys"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="title">Actions</div>
+          <div class="row">
+            <div>
+              <b class="level">Level</b>
+              <div id="levelInfo" class="small">Level 105. Next cost 6.75K ⚬. Discount 0%.</div>
+            </div>
+            <button class="btn dark" id="levelMode" hidden="">Mode: 1</button>
+          </div>
+          <div class="sep"></div>
+          <div class="actions">
+            <button class="btn prestigeBtn" id="prestigeBtn" hidden="" disabled="">
+              Prestige</button><button class="btn superBtn" id="superBtn" hidden="" disabled="">
+              Superprestige</button><button class="btn heatBtn" id="hardBtn" hidden="" disabled="">Enter hardmode</button>
+          </div>
+          <div class="notice" style="margin-top: 12px" id="resetInfo">Reach the level cap to reveal the next action.</div>
+        </div>
+      </section>
+      <div id="drawerOverlay" class="drawerOverlay"></div>
+      <nav id="tabs" class="tabs">
+        <button class="tab active" data-tab="shop">Shops</button>
+        <button id="masteryTab" class="tab" data-tab="mastery" hidden="">
+          Mastery
+        </button>
+        <button id="hardmodeTab" class="tab" data-tab="hardmode" hidden="">
+          Hardmode
+        </button>
+        <button class="tab" data-tab="content">Stats</button>
+        <button class="tab" data-tab="guide">Guides</button>
+        <button class="tab" data-tab="settings">Settings</button>
+        <button class="tab" data-tab="credits">Credits</button>
+      </nav>
+      <section id="shop" class="pane active">
+        <div class="sectionTitle">
+          <h2>Currencies</h2>
+          <button class="btn ghost foldBtn" data-fold="levelShop">Fold</button>
+        </div>
+        <div id="levelShopBody" class="grid fold-body">
+          <div class="card">
+            <div class="title">
+              <span class="tip" data-tip="Spendable resources used in shops, such as stars, moons, honor, and heat.">Currencies</span>
+            </div>
+            <div id="resourceList" class="meta"><span class="tag click">⚬ 53M</span></div>
+          </div>
+        </div>
+        <div id="prestigeShopWrap" hidden="">
+          <div class="sectionTitle">
+            <h2 class="prestige">Prestige upgrades</h2>
+            <span id="prestigeWallet" class="small shopWallet">Available: <span class="prestige">★ 0</span></span>
+            <button class="btn ghost foldBtn" data-fold="prestigeShop">Fold</button>
+          </div>
+          <div id="prestigeShopBody" class="fold-body">
+            <div id="prestigeShop" class="grid"><div class="upgrade "><div class="uhead"><div><div class="uname prestige">☄ Clicker</div><div class="small">Level 0 / 500</div></div><span class="tag prestige">★ 2</span></div><div class="udesc">+3 base clicks.</div><div class="meta"><span class="tag">After-cap scaling x1</span><span class="tag">Cap 500</span></div><button class="btn prestigeBtn" onclick="buyP(0)" disabled="">Buy</button></div><div class="upgrade "><div class="uhead"><div><div class="uname prestige">☈ Generosity</div><div class="small">Level 0 / 500</div></div><span class="tag prestige">★ 3</span></div><div class="udesc">+1% clicks.</div><div class="meta"><span class="tag">After-cap scaling x1</span><span class="tag">Cap 500</span></div><button class="btn prestigeBtn" onclick="buyP(1)" disabled="">Buy</button></div><div class="upgrade "><div class="uhead"><div><div class="uname prestige">☉ Armor</div><div class="small">Level 0 / 250</div></div><span class="tag prestige">★ 5</span></div><div class="udesc">+0.05% extra prestige per prestige.</div><div class="meta"><span class="tag">After-cap scaling x1</span><span class="tag">Cap 250</span></div><button class="btn prestigeBtn" onclick="buyP(2)" disabled="">Buy</button></div><div class="upgrade "><div class="uhead"><div><div class="uname prestige">☰ Defense</div><div class="small">Level 0 / 50</div></div><span class="tag prestige">★ 50</span></div><div class="udesc">+1% chance for an extra level when leveling.</div><div class="meta"><span class="tag">After-cap scaling x1</span><span class="tag">Cap 50</span></div><button class="btn prestigeBtn" onclick="buyP(3)" disabled="">Buy</button></div><div class="upgrade "><div class="uhead"><div><div class="uname prestige">♦ Prices</div><div class="small">Level 0 / 90</div></div><span class="tag prestige">★ 10</span></div><div class="udesc">Levels cost 1% less per buy. Total reduction is capped at 90%.</div><div class="meta"><span class="tag">After-cap scaling x1</span><span class="tag">Cap 90</span></div><button class="btn prestigeBtn" onclick="buyP(4)" disabled="">Buy</button></div><div class="upgrade "><div class="uhead"><div><div class="uname prestige">✩ Wishing</div><div class="small">Level 0 / 500</div></div><span class="tag prestige">★ 10</span></div><div class="udesc">+1 base star per prestige.</div><div class="meta"><span class="tag">After-cap scaling x1</span><span class="tag">Cap 500</span></div><button class="btn prestigeBtn" onclick="buyP(5)" disabled="">Buy</button></div></div>
+          </div>
+        </div>
+        <div id="superShopWrap" hidden="">
+          <div class="sectionTitle">
+            <h2 class="super">Superprestige paths</h2>
+            <span id="superWallet" class="small shopWallet">Available: <span class="super">☾ 0</span></span>
+            <button class="btn ghost foldBtn" data-fold="superShop">Fold</button>
+          </div>
+          <div id="superShopBody" class="fold-body">
+            <div id="superShop" class="grid"><div class="card"><div class="title super">Path 1</div><div class="grid" style="grid-template-columns:1fr"><div class="upgrade "><div class="uhead"><div class="uname super">☾ First Spark</div><span class="tag super">☾ 1</span></div><div class="udesc">Gain 15% more clicks.</div><button class="btn superBtn" onclick="buySP(0,0)" disabled="">Buy</button></div></div></div><div class="card"><div class="title super">Path 2</div><div class="grid" style="grid-template-columns:1fr"><div class="upgrade "><div class="uhead"><div class="uname super">☾ Star Polish</div><span class="tag super">☾ 1</span></div><div class="udesc">Gain 10% more stars.</div><button class="btn superBtn" onclick="buySP(1,0)" disabled="">Buy</button></div></div></div><div class="card"><div class="title super">Path 3</div><div class="grid" style="grid-template-columns:1fr"><div class="upgrade "><div class="uhead"><div class="uname super">☾ Twelve Steps</div><span class="tag super">☾ 1</span></div><div class="udesc">You may buy up to 12 levels at once if you can afford them.</div><button class="btn superBtn" onclick="buySP(2,0)" disabled="">Buy</button></div></div></div></div>
+          </div>
+        </div>
+        <div id="honorShopWrap" hidden="">
+          <div class="sectionTitle">
+            <h2 class="honor">Honor shop</h2>
+            <span id="honorWallet" class="small shopWallet">Available: <span class="honor">₪ 0</span></span>
+            <button class="btn ghost foldBtn" data-fold="honorShop">Fold</button>
+          </div>
+          <div id="honorShopBody" class="fold-body">
+            <div id="honorShop" class="grid"><div class="notice">Honor shop is locked. Reach the Honor Gate superprestige upgrade or heat milestone 7.</div></div>
+          </div>
+        </div>
+      </section>
+      <section id="mastery" class="pane">
+        <div class="card">
+          <div class="sectionTitle" style="margin-top: 0">
+            <h2>Mastery</h2>
+            <span class="small">Mastery stays unlocked permanently after your first
+              prestige.</span>
+          </div>
+          <div id="masteryGrid" class="grid"></div>
+        </div>
+      </section>
+      <section id="hardmode" class="pane">
+        <div class="card">
+          <div class="sectionTitle" style="margin-top: 0">
+            <h2 class="heat">Hardmode</h2>
+            <span id="heatWallet" class="small shopWallet">Current: <span class="heat">¤ 0</span></span>
+          </div>
+          <div class="actions">
+            <button class="btn heatBtn" id="hardBtn" hidden="">Hardmode</button>
+          </div>
+          <div class="notice" style="margin-top: 12px">
+            Hardmode resets the level and clicks when entering or exiting. Prestige
+            is disabled while hardmode is active, and the level cap is infinite.
+          </div>
+        </div>
+        <div id="hardWrap" hidden="">
+          <div class="sectionTitle">
+            <h2 class="heat">Hardmode milestones</h2>
+            <button class="btn ghost foldBtn" data-fold="hardShop">Fold</button>
+          </div>
+          <div id="hardShopBody" class="fold-body">
+            <div id="hardMilestones" class="grid"><div class="milestone "><div class="uhead"><b class="heat">¤ 100</b><span class="tag">locked</span></div><div class="small">1. Gain 25% more +1 and +25 base +1.</div></div><div class="milestone "><div class="uhead"><b class="heat">¤ 250</b><span class="tag">locked</span></div><div class="small">2. Prestiges give 20% more stars and +10 base stars.</div></div><div class="milestone "><div class="uhead"><b class="heat">¤ 1K</b><span class="tag">locked</span></div><div class="small">3. Levels cost 2% less, even in hardmode.</div></div><div class="milestone "><div class="uhead"><b class="heat">¤ 5K</b><span class="tag">locked</span></div><div class="small">4. Superprestige upgrades costing 3 or more moons are 1 moon cheaper.</div></div><div class="milestone "><div class="uhead"><b class="heat">¤ 25K</b><span class="tag">locked</span></div><div class="small">5. Gain an extra prestige per prestige.</div></div><div class="milestone "><div class="uhead"><b class="heat">¤ 1K</b><span class="tag">locked</span></div><div class="small">6. Superprestige is no longer forced. Prestige wrap can increase from 30 to 60 with the toggle.</div></div><div class="milestone "><div class="uhead"><b class="heat">¤ 5K</b><span class="tag">locked</span></div><div class="small">7. Honor gain +50%, and click interval drops from 50ms to 25ms.</div></div><div class="milestone "><div class="uhead"><b class="heat">¤ 2.5M</b><span class="tag">locked</span></div><div class="small">8. Prestige is no longer forced. Prestige requirement can become 10000 and extra levels increase stars.</div></div><div class="milestone "><div class="uhead"><b class="heat">¤ 10M</b><span class="tag">locked</span></div><div class="small">9. Unlock very expensive superprestige upgrades.</div></div><div class="milestone "><div class="uhead"><b class="heat">¤ 1M</b><span class="tag">locked</span></div><div class="small">10. Unlock the final honor shop upgrade and a new prestige upgrade.</div></div></div>
+          </div>
+        </div>
+      </section>
+      <section id="content" class="pane">
+        <div class="grid two">
+          <div class="card">
+            <div class="sectionTitle" style="margin-top: 0">
+              <h2>Console</h2>
+              <button class="btn ghost" id="clearLogs">Clear</button>
+            </div>
+            <div id="console" class="console"><div class="log"><span class="small">08:56:41</span> Welcome to +1 Clicker.</div><div class="log"><span class="small">08:53:56</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:55</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:55</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:55</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:55</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:55</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:55</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:54</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:54</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:54</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:54</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:54</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:54</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:53</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:53</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:53</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:53</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:53</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:53</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:52</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:52</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:52</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:52</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:52</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:52</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:51</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">08:53:51</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:24</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:24</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:49:20</span> Welcome to +1 Clicker.</div><div class="log"><span class="small">23:37:54</span> Welcome to +1 Clicker.</div><div class="log"><span class="small">23:24:26</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:26</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:26</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:26</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:26</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:26</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:25</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:25</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:25</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:25</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:25</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:25</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:24</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:24</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:24</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:24</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:24</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:23</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:22</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:21</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:21</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:21</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:21</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:21</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:21</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:21</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:20</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:20</span> <span class="level">LV</span> Bought 1 level.</div><div class="log"><span class="small">23:24:20</span> <span class="level">LV</span> Bought 1 level.</div></div>
+          </div>
+          <div class="card">
+            <h2 style="margin-top: 0">Run statistics</h2>
+            <div id="statDetails" class="grid two"><div class="milestone"><b class="click">Current clicks</b><div>52.9M</div></div><div class="milestone"><b class="level">Current levels</b><div>105</div></div><div class="milestone"><b class="click">Total clicks</b><div>53.2M</div></div><div class="milestone"><b class="level">Total levels</b><div>104</div></div><div class="milestone"><b class="click">Clicks spent on levels</b><div>292K</div></div><div class="milestone"><b class="click">Base click gain</b><div>106</div></div><div class="milestone"><b class="click">Click multiplier</b><div>x1</div></div><div class="milestone"><b class="click">Single click gain</b><div>106</div></div><div class="milestone"><b class="click">Auto clicks/sec</b><div>20</div></div><div class="milestone"><b class="click">Click interval</b><div>50ms</div></div><div class="milestone"><b class="level">Level discount</b><div>0%</div></div><div class="milestone"><b class="level">Defense extra level chance</b><div>0%</div></div><div class="milestone"><b class="">Save age</b><div>10h 16m 49s</div></div><div class="milestone"><b class="click">Manual clicks</b><div>0</div></div><div class="milestone"><b class="">Visible logs</b><div>80</div></div></div>
+            <div class="sep"></div>
+            <div class="notice" id="formulaBox">Normal level cost: floor(10 * level ^ 1.4). Hardmode level cost: floor(10 * level ^ 2.5). Prestige upgrade cost scaling only applies after the original cap is passed. Different multipliers multiply each other, so x2 and x3 become x6.</div>
+          </div>
+        </div>
+      </section>
+      <section id="guide" class="pane">
+        <div class="card">
+          <h2 style="margin-top: 0">Guide</h2>
+          <div id="guideText"><p><b>Core loop:</b> the game runs at 20 automatic clicks per second. Base interval is 50ms, which is 20 clicks per second. Click gain starts from levels, prestiges, and prestige upgrades, then every multiplier is applied multiplicatively.</p><p><b>Levels:</b> normal level cost is <code>floor(10 * level ^ 1.4)</code>. In hardmode it is <code>floor(10 * level ^ 2.5)</code>. Each level gives +1 base click. Levels are manually bought. Bulk level buying only unlocks from the third superprestige path and only affects levels.</p><p><b>Stats tab:</b> check the Stats tab for total currencies, spent currencies, multipliers, click rate, save age, hardmode status, mastery levels, and other smaller run details.</p></div>
+        </div>
+      </section>
+      <section id="settings" class="pane">
+        <div class="grid two">
+          <div class="card">
+            <h2 style="margin-top: 0">Options</h2>
+            <div id="settingsGrid" class="settingsGrid"><div class="setting"><div><b>Autosave</b><div class="small">Save every few seconds.</div></div><button class="switch on" data-set="autosave" aria-label="Autosave"></button></div><div class="setting"><div><b>Save messages</b><div class="small">Show save/import status text.</div></div><button class="switch on" data-set="showSaveTime" aria-label="Save messages"></button></div><div class="setting"><div><b>Animations</b><div class="small">Hover and sheen animations.</div></div><button class="switch on" data-set="animations" aria-label="Animations"></button></div><div class="setting"><div><b>Button glow</b><div class="small">Enable button hover brightness.</div></div><button class="switch on" data-set="buttonGlow" aria-label="Button glow"></button></div><div class="setting"><div><b>Compact cards</b><div class="small">Use smaller upgrade cards.</div></div><button class="switch " data-set="compact" aria-label="Compact cards"></button></div><div class="setting"><div><b>Dense stats</b><div class="small">Use tighter stat cards.</div></div><button class="switch " data-set="denseStats" aria-label="Dense stats"></button></div><div class="setting"><div><b>High contrast</b><div class="small">Brighter text and borders.</div></div><button class="switch " data-set="highContrast" aria-label="High contrast"></button></div><div class="setting"><div><b>Sticky header</b><div class="small">Keep stats pinned while scrolling.</div></div><button class="switch on" data-set="stickyHeader" aria-label="Sticky header"></button></div><div class="setting"><div><b>Console logs</b><div class="small">Log purchases, resets, and rewards.</div></div><button class="switch on" data-set="console" aria-label="Console logs"></button></div><div class="setting"><div><b>Gain stats</b><div class="small">Show estimated gain details.</div></div><button class="switch on" data-set="gainStats" aria-label="Gain stats"></button></div><div class="setting"><div><b>Formula text</b><div class="small">Show formulas in guide and stats panels.</div></div><button class="switch on" data-set="formulas" aria-label="Formula text"></button></div><div class="setting"><div><b>Confirm warnings</b><div class="small">Master switch for warning popups.</div></div><button class="switch on" data-set="confirm" aria-label="Confirm warnings"></button></div><div class="setting"><div><b>Confirm imports</b><div class="small">Ask before replacing the current save.</div></div><button class="switch on" data-set="confirmImport" aria-label="Confirm imports"></button></div><div class="setting"><div><b>Hide maxed upgrades</b><div class="small">Maxed upgrades are display: none.</div></div><button class="switch " data-set="hideMaxed" aria-label="Hide maxed upgrades"></button></div><div class="setting"><div><b>Scientific numbers</b><div class="small">Use 1.23e6 style formatting.</div></div><button class="switch " data-set="short" aria-label="Scientific numbers"></button></div><div class="setting"><div><b>Notation</b><div class="small">Scientific, full names, or short suffixes. Past e303 always uses scientific.</div></div><select id="notationSelect"><option value="scientific">Scientific</option><option value="names">Million, Billion...</option><option value="abbr" selected="">M/B/T/Qd...</option></select></div><div class="setting"><div><b>Reduced visuals</b><div class="small">Slower visual refresh. Gameplay stays at full speed.</div></div><button class="switch " data-set="reduced" aria-label="Reduced visuals"></button></div><div class="setting"><div><b>Soundtrack</b><div class="small">Stream an external soundtrack. Off by default.</div></div><button class="switch " data-set="soundtrack" aria-label="Soundtrack"></button></div><div class="setting rangeRow"><div><b>Soundtrack volume</b><div class="small">Internet stream volume. Soundtrack is off by default.</div><input id="soundVolume" type="range" min="0" max="1" step="0.01" value="0.35"></div><span id="soundVolumePct" class="tag">35%</span></div><div class="setting"><div><b>Mute when tab hidden</b><div class="small">Pause the soundtrack when this tab is hidden.</div></div><button class="switch on" data-set="muteHidden" aria-label="Mute when tab hidden"></button></div></div>
+          </div>
+          <div class="card">
+            <h2 style="margin-top: 0">Save data</h2>
+            <div class="actions">
+              <button class="btn" id="saveNow">Save now</button><button class="btn ghost" id="exportSave">Export .txt</button><button class="btn ghost" id="copySave">Copy export</button>
+            </div>
+            <div class="sep"></div>
+            <textarea id="saveText" class="input" rows="8" placeholder="Export text appears here. Paste import text here."></textarea>
+            <div class="actions">
+              <input id="importFile" class="input" type="file" accept=".txt,.json,text/plain"><button class="btn" id="importSave">Import</button><button class="btn ghost" id="wipeSave">Full reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="credits" class="pane">
+        <div class="card">
+          <h2 style="margin-top: 0">Credits</h2>
+          <p class="sub">+1 Clicker game page.</p>
+		  <p>Based upon +1 clicker by DeepSeaBlue on DiamondFire.</p>
+          <p>
+            <a class="link" href="https://discord.gg/4GSzGPZxW7" target="_blank" rel="noopener">Discord link</a>
+            ·
+            <a class="link" href="https://github.com/your-name/plus-one-clicker" target="_blank" rel="noopener">GitHub link</a>
+          </p>
+          <p class="small">
+            External links are placeholders. Replace them with your community
+            and repository URLs.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id),
+        clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+      const SAVE_KEY = "plus_one_clicker_save_v1";
+      const costs = [1, 2, 3, 3, 5, 10, 20, 40, 80],
+        extraCosts = [512, 2048];
+      const defaultState = () => ({
+        version: 1,
+        clicks: 0,
+        level: 1,
+        prestiges: 0,
+        superprestiges: 0,
+        stars: 0,
+        moons: 0,
+        honor: 0,
+        heat: 0,
+        hardMode: false,
+        pu: [0, 0, 0, 0, 0, 0, 0],
+        sp: Array.from({ length: 3 }, () => Array(9).fill(false)),
+        spx: Array.from({ length: 3 }, () => Array(2).fill(false)),
+        hu: {},
+        stats: {
+          totalClicks: 0,
+          totalLevels: 0,
+          totalPrestiges: 0,
+          totalSuperprestiges: 0,
+          totalHonor: 0,
+          totalHeat: 0,
+          totalStars: 0,
+          totalMoons: 0,
+          totalSpentStars: 0,
+          totalSpentMoons: 0,
+          totalSpentHonor: 0,
+          totalSpentClicks: 0,
+          started: Date.now(),
+          manualClicks: 0,
+        },
+        settings: {
+          autosave: true,
+          animations: true,
+          compact: true,
+          console: true,
+          gainStats: true,
+          confirm: true,
+          buyMax: false,
+          hideMaxed: false,
+          short: false,
+          autoPrestige: true,
+          autoSuper: true,
+          reduced: false,
+          stickyHeader: true,
+          buttonGlow: true,
+          denseStats: true,
+          highContrast: false,
+          formulas: true,
+          soundtrack: false,
+          soundVolume: 0.35,
+          muteHidden: true,
+          confirmImport: true,
+          confirmHardmode: true,
+          confirmPrestige: true,
+          confirmSuper: true,
+          showSaveTime: true,
+          notation: "scientific",
+        },
+        ui: { folds: {} },
+        logs: [],
+      });
+      let S = defaultState(),
+        currentTab = "shop",
+        levelMode = 1,
+        activeCombo = null,
+        lastSave = Date.now(),
+        lastManualClickTime = 0;
+      const SOUND_URL =
+        "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+      let soundtrack = null;
+      const P = [
+        {
+          id: "clicker",
+          n: "Clicker",
+          icon: "☄",
+          base: 2,
+          inc: 2,
+          cap: 500,
+          d: "+3 base clicks.",
+        },
+        {
+          id: "generosity",
+          n: "Generosity",
+          icon: "☈",
+          base: 3,
+          inc: 3,
+          cap: 500,
+          d: "+1% clicks.",
+        },
+        {
+          id: "armor",
+          n: "Armor",
+          icon: "☉",
+          base: 5,
+          inc: 5,
+          cap: 250,
+          d: "+0.5% prestige gain per level.",
+        },
+        {
+          id: "defense",
+          n: "Defense",
+          icon: "☰",
+          base: 50,
+          inc: 50,
+          cap: 50,
+          d: "+1% chance for an extra level when leveling.",
+        },
+        {
+          id: "prices",
+          n: "Prices",
+          icon: "♦",
+          base: 10,
+          inc: 10,
+          cap: 90,
+          d: "Levels cost 1% less per buy. Total reduction is capped at 90%.",
+        },
+        {
+          id: "wishing",
+          n: "Wishing",
+          icon: "✩",
+          base: 10,
+          inc: 10,
+          cap: 500,
+          d: "+1 base star per prestige.",
+        },
+        {
+          id: "eclipse",
+          n: "Eclipse Ledger",
+          icon: "∝",
+          base: 250,
+          inc: 250,
+          cap: 250,
+          d: "+0.1% clicks, stars, honor, and moons.",
+          late: true,
+        },
+      ];
+      const SP = [
+        [
+          ["First Spark", "Gain 15% more clicks."],
+          ["Polished Spark", "Gain 25% more clicks."],
+          ["Lucky Spark", "10% chance for a click to grant x5 clicks."],
+          [
+            "Echo Click",
+            "50% chance for clicks to click again, up to 5 repeats.",
+          ],
+          ["Double Pulse", "Gain x2 clicks."],
+          ["Prestige Engine", "For each prestige, gain 10% more clicks."],
+          [
+            "Trained Clicker",
+            "The Clicker prestige upgrade is twice as efficient.",
+          ],
+          ["Hard Edge", "Gain 50% more clicks, but x10 in hardmode."],
+          ["Power Clicks", "Raise click gain to ^1.05."],
+        ],
+        [
+          ["Star Polish", "Gain 10% more stars."],
+          ["Wish Stock", "Gain +10 base stars."],
+          ["Moon Pocket", "Get an extra +1 moon."],
+          ["Star Lens", "Gain x1.5 stars."],
+          [
+            "Wide Prestige",
+            "Prestige upgrades gain double buy cap, but scaling is x3 except Prices.",
+          ],
+          ["Star Crate", "Gain +25 base stars."],
+          ["Second Moon Pocket", "Get another extra +1 moon."],
+          [
+            "Wider Prestige",
+            "Prestige upgrades gain double buy cap, but scaling is x9 except Prices.",
+          ],
+          ["Star Mirror", "Get x2 stars."],
+        ],
+        [
+          [
+            "Twelve Steps",
+            "You may buy up to 12 levels at once if you can afford them.",
+          ],
+          ["Spare Click", "Gain 12.5% chance for an extra click per click."],
+          [
+            "Spare Prestige",
+            "Gain 20% chance for an extra prestige per prestige.",
+          ],
+          [
+            "Open Climb",
+            "You may buy as many levels as you can when leveling.",
+          ],
+          [
+            "Honor Gate",
+            "Each click gains one honor and unlocks the honor shop.",
+          ],
+          [
+            "Spare Super",
+            "Gain 10% chance for an extra superprestige per superprestige.",
+          ],
+          [
+            "Moon Leak",
+            "Gain a 1% chance for an extra superprestige upon prestige.",
+          ],
+          ["Level Skip", "When below level 31, skip to level 31."],
+          ["Prestige Skip", "When below prestige 5, skip to prestige 5."],
+        ],
+      ];
+      const SPX = [
+        [
+          ["Level Reactor", "Gain 1% more clicks for each current level."],
+          ["Soft Reset", "Keep 10% of current clicks after prestiging."],
+        ],
+        [
+          [
+            "Hard Prices",
+            "Prices gain +3 cap. Prices work in hardmode at half efficiency.",
+          ],
+          [
+            "Titan Caps",
+            "Prestige upgrades gain triple cap, but scaling is x81 except Prices.",
+          ],
+        ],
+        [
+          [
+            "Prestige Bulk",
+            "Buy as many prestige upgrades as you can. Wishing is twice as efficient.",
+          ],
+          [
+            "Honor Vault",
+            "Unlock very expensive honor perks and gain twice the honor.",
+          ],
+        ],
+      ];
+      const H = [
+        [100, "Gain 25% more clicks and +25 base clicks."],
+        [250, "Prestiges give 20% more stars and +10 base stars."],
+        [1000, "Increase the Prices upgrade cap by 2 levels, furthermore prices work in hardmode at 25% efficiency."],
+        [
+          5000,
+          "Superprestige upgrades costing 3 or more moons are 25% cheaper.",
+        ],
+        [25000, "Gain an extra prestige per prestige."],
+        [
+          100000,
+          "For each superprestige upgrade, gain 2% more moons, and a 2% chance for an extra superprestige per superprestige.",
+        ],
+        [
+          500000,
+          "Honor gain +150%, and auto click interval is two times faster.",
+        ],
+        [
+          2500000,
+          "Prestiges give x5 and +50 base stars.",
+        ],
+        [10000000, "Unlock very expensive superprestige upgrades. Furthermore, get +1 base moon."],
+        [
+          100000000,
+          "Unlock the final honor shop upgrade and a new prestige upgrade.",
+        ],
+        [1000000000, "11: Gain an extra 70% for an extra prestige per prestige; furthermore, gain x7 the stars."],
+        [15000000000, "12: Get x5 the honor from all sources."],
+      ];
+      const HU = [
+        [
+          "blessing",
+          "Beginner's Blessing",
+          1666,
+          "Gain 2x the +1 from clicks, and reduce prestige upgrade costs by 2% additively.",
+        ],
+        [
+          "ambition",
+          "Burning Ambition",
+          2000,
+          "Gain +20 and x1.2 ★ from prestiging.",
+        ],
+        [
+          "central",
+          "Central Power",
+          4333,
+          "Gain a 25% chance to get +1 extra ₪ from clicks while above level 31.",
+        ],
+        [
+          "diamond",
+          "Diamond Refinement",
+          6250,
+          "Gain x2.5 clicks and x2 ₪ from clicks.",
+        ],
+        [
+          "climbing",
+          "Climbing The Ranks",
+          11250,
+          "Grants an extra prestige per prestige.",
+          "prestige",
+        ],
+        [
+          "outstanding",
+          "Outstanding Occasion",
+          20000,
+          "On prestige, randomly gain +1 prestige, x1.5 ★, or +2,500 ₪.",
+          "prestige",
+        ],
+        [
+          "nomad",
+          "Nomad",
+          40000,
+          "Clicker and Generosity are twice as efficient. Also gain x2 ₪ from clicks.",
+          "prestige",
+        ],
+        [
+          "cosmic",
+          "Cosmic Explorer",
+          60000,
+          "Gain a one-time bonus of +15 ☾.",
+        ],
+        [
+          "combo",
+          "Steady Practice",
+          175000,
+          "Gain +15% honor. Each bought honor upgrade gives +17.5% clicks.",
+        ],
+        [
+          "waxing",
+          "Waxing Crescent",
+          500000,
+          "Your first 10 superprestiges grant +5 ☾. Later ones grant +2 ☾.",
+          "sp30",
+        ],
+        [
+          "hypersonic",
+          "Hypersonic",
+          2250000,
+          "Your click interval is divided by 1.6. Also gain x2 ₪ from clicks.",
+        ],
+        ["prophecy", "The Prophecy", 5500000, "Gain x3 ₪ from all sources."],
+        [
+          "virtuoso",
+          "Quiet Expertise",
+          17500000,
+          "Steady Practice's click reward is doubled. Gain +30% honor and +20% stars per bought honor upgrade.",
+          "combo",
+        ],
+        [
+          "stayin",
+          "Stayin' Alive",
+          50000000,
+          "After prestiging, gain x15 the +1 for 30 seconds. Furthermore, gain x2.25 ₪ and ¤.",
+          "allprior",
+        ],
+        [
+          "quickbuy",
+          "Quick Buy",
+          45000,
+          "You may now buy to up to 31 prestiges at a time if you have the stars to do so; furthermore, gain x2 the stars.",
+        ],
+        [
+          "honored",
+          "The Honored One",
+          50000000,
+          "Gain an extra superprestige, prestige, and click per click. Also gain x5 honor.",
+          "hm10",
+        ],
+        [
+          "greater",
+          "The Greater Good",
+          500000000,
+          "For every upgrade boosting clicks in any way, gain +50% more clicks.",
+          "huge",
+        ],
+        [
+          "crystal",
+          "Crystal Cluster",
+          3750000000,
+          "For every upgrade boosting stars or prestiges, gain +10% chance for an extra prestige, capped at 100%, and +25% stars.",
+          "huge",
+        ],
+        [
+          "hell",
+          "Hell Awaits",
+          11250000000,
+          "In hardmode, gain x1.5 heat, x3 clicks and x3 honor.",
+          "huge",
+        ],
+        [
+          "earned",
+          "You Earned It",
+          100000000000,
+          "WIP final perk. You may not click it.",
+          "final",
+        ],
+      ];
+      const ILLION_NAMES = [
+        "",
+        "thousand",
+        "million",
+        "billion",
+        "trillion",
+        "quadrillion",
+        "quintillion",
+        "sextillion",
+        "septillion",
+        "octillion",
+        "nonillion",
+        "decillion",
+        "undecillion",
+        "duodecillion",
+        "tredecillion",
+        "quattuordecillion",
+        "quindecillion",
+        "sexdecillion",
+        "septendecillion",
+        "octodecillion",
+        "novemdecillion",
+        "vigintillion",
+        "unvigintillion",
+        "duovigintillion",
+        "trevigintillion",
+        "quattuorvigintillion",
+        "quinvigintillion",
+        "sexvigintillion",
+        "septenvigintillion",
+        "octovigintillion",
+        "novemvigintillion",
+        "trigintillion",
+        "untrigintillion",
+        "duotrigintillion",
+        "tretrigintillion",
+        "quattuortrigintillion",
+        "quintrigintillion",
+        "sextrigintillion",
+        "septentrigintillion",
+        "octotrigintillion",
+        "novemtrigintillion",
+        "quadragintillion",
+        "unquadragintillion",
+        "duoquadragintillion",
+        "trequadragintillion",
+        "quattuorquadragintillion",
+        "quinquadragintillion",
+        "sexquadragintillion",
+        "septenquadragintillion",
+        "octoquadragintillion",
+        "novemquadragintillion",
+        "quinquagintillion",
+        "unquinquagintillion",
+        "duoquinquagintillion",
+        "trequinquagintillion",
+        "quattuorquinquagintillion",
+        "quinquinquagintillion",
+        "sexquinquagintillion",
+        "septenquinquagintillion",
+        "octoquinquagintillion",
+        "novemquinquagintillion",
+        "sexagintillion",
+        "unsexagintillion",
+        "duosexagintillion",
+        "tresexagintillion",
+        "quattuorsexagintillion",
+        "quinsexagintillion",
+        "sexsexagintillion",
+        "septensexagintillion",
+        "octosexagintillion",
+        "novemsexagintillion",
+        "septuagintillion",
+        "unseptuagintillion",
+        "duoseptuagintillion",
+        "treseptuagintillion",
+        "quattuorseptuagintillion",
+        "quinseptuagintillion",
+        "sexseptuagintillion",
+        "septenseptuagintillion",
+        "octoseptuagintillion",
+        "novemseptuagintillion",
+        "octogintillion",
+        "unoctogintillion",
+        "duooctogintillion",
+        "treoctogintillion",
+        "quattuoroctogintillion",
+        "quinoctogintillion",
+        "sexoctogintillion",
+        "septenoctogintillion",
+        "octooctogintillion",
+        "novemoctogintillion",
+        "nonagintillion",
+        "unnonagintillion",
+        "duononagintillion",
+        "trenonagintillion",
+        "quattuornonagintillion",
+        "quinnonagintillion",
+        "sexnonagintillion",
+        "septennonagintillion",
+        "octononagintillion",
+        "novemnonagintillion",
+        "centillion",
+      ];
+      const ILLION_ABBR = [
+        "",
+        "K",
+        "M",
+        "B",
+        "T",
+        "Qd",
+        "Qn",
+        "Sx",
+        "Sp",
+        "Oc",
+        "No",
+        "Dc",
+        "UDc",
+        "DDc",
+        "TDc",
+        "QaDc",
+        "QiDc",
+        "SxDc",
+        "SpDc",
+        "OcDc",
+        "NoDc",
+        "Vg",
+        "UVg",
+        "DVg",
+        "TVg",
+        "QaVg",
+        "QiVg",
+        "SxVg",
+        "SpVg",
+        "OcVg",
+        "NoVg",
+        "Tg",
+        "UTg",
+        "DTg",
+        "TTg",
+        "QaTg",
+        "QiTg",
+        "SxTg",
+        "SpTg",
+        "OcTg",
+        "NoTg",
+        "Qag",
+        "UQag",
+        "DQag",
+        "TQag",
+        "QaQag",
+        "QiQag",
+        "SxQag",
+        "SpQag",
+        "OcQag",
+        "NoQag",
+        "Qig",
+        "UQig",
+        "DQig",
+        "TQig",
+        "QaQig",
+        "QiQig",
+        "SxQig",
+        "SpQig",
+        "OcQig",
+        "NoQig",
+        "Sg",
+        "USg",
+        "DSg",
+        "TSg",
+        "QaSg",
+        "QiSg",
+        "SxSg",
+        "SpSg",
+        "OcSg",
+        "NoSg",
+        "Spg",
+        "USpg",
+        "DSpg",
+        "TSpg",
+        "QaSpg",
+        "QiSpg",
+        "SxSpg",
+        "SpSpg",
+        "OcSpg",
+        "NoSpg",
+        "Og",
+        "UOg",
+        "DOg",
+        "TOg",
+        "QaOg",
+        "QiOg",
+        "SxOg",
+        "SpOg",
+        "OcOg",
+        "NoOg",
+        "Ng",
+        "UNg",
+        "DNg",
+        "TNg",
+        "QaNg",
+        "QiNg",
+        "SxNg",
+        "SpNg",
+        "OcNg",
+        "NoNg",
+        "Ce",
+      ];
+      function decompose(n) {
+        if (typeof n === "string") {
+          let m = n.trim().match(/^([+-]?\d*\.?\d+)(?:e([+-]?\d+))?$/i);
+          if (m) {
+            let man = Number(m[1]),
+              e = Number(m[2] || 0);
+            while (Math.abs(man) >= 10) {
+              man /= 10;
+              e++;
+            }
+            while (Math.abs(man) > 0 && Math.abs(man) < 1) {
+              man *= 10;
+              e--;
+            }
+            return { m: man, e: e };
+          }
+        }
+        if (n && typeof n === "object" && "m" in n && "e" in n)
+          return { m: Number(n.m), e: Number(n.e) };
+        n = Number(n) || 0;
+        if (!isFinite(n)) return { m: 1, e: 309 };
+        let a = Math.abs(n),
+          e = a > 0 ? Math.floor(Math.log10(a)) : 0,
+          m = a > 0 ? a / Math.pow(10, e) : 0;
+        return { m: n < 0 ? -m : m, e };
+      }
+      function sci(m, e) {
+        let s = m < 0 ? "-" : "";
+        m = Math.abs(m);
+        return s + m.toFixed(m < 10 ? 2 : 1).replace(/\.0+$|0+$/, "") + "e" + e;
+      }
+      class EternalNumber {
+        constructor(v) {
+          let d = decompose(v);
+          this.m = d.m;
+          this.e = d.e;
+          this.norm();
+        }
+        norm() {
+          if (!this.m) {
+            this.e = 0;
+            return this;
+          }
+          let s = this.m < 0 ? -1 : 1;
+          this.m = Math.abs(this.m);
+          while (this.m >= 10) {
+            this.m /= 10;
+            this.e++;
+          }
+          while (this.m < 1) {
+            this.m *= 10;
+            this.e--;
+          }
+          this.m *= s;
+          return this;
+        }
+        add(v) {
+          let b = new EternalNumber(v),
+            a = this;
+          if (a.m === 0) return b;
+          if (b.m === 0) return new EternalNumber(a);
+          if (a.e - b.e > 16) return new EternalNumber(a);
+          if (b.e - a.e > 16) return b;
+          return new EternalNumber({
+            m: a.m + b.m * Math.pow(10, b.e - a.e),
+            e: a.e,
+          });
+        }
+        sub(v) {
+          let b = new EternalNumber(v);
+          b.m *= -1;
+          return this.add(b);
+        }
+        mul(v) {
+          let b = new EternalNumber(v);
+          return new EternalNumber({ m: this.m * b.m, e: this.e + b.e });
+        }
+        cmp(v) {
+          let b = new EternalNumber(v);
+          if (this.m < 0 && b.m >= 0) return -1;
+          if (this.m >= 0 && b.m < 0) return 1;
+          if (this.e !== b.e)
+            return (this.e > b.e ? 1 : -1) * (this.m < 0 ? -1 : 1);
+          return this.m === b.m ? 0 : this.m > b.m ? 1 : -1;
+        }
+        toString() {
+          return sci(this.m, this.e);
+        }
+      }
+      window.EternalNumber = EternalNumber;
+      function fmt(n) {
+        let d = decompose(n),
+          m = d.m,
+          e = d.e;
+        if (m === 0) return "0";
+        let sign = m < 0 ? "-" : "";
+        m = Math.abs(m);
+        if (e < 3) {
+          let val = (sign ? -1 : 1) * m * Math.pow(10, e);
+          let roundedInt = Math.round(val);
+          if (Math.abs(val - roundedInt) < 1e-7)
+            return roundedInt.toLocaleString();
+          return (Math.round(val * 100) / 100).toLocaleString();
+        }
+        if (e > 303) return sci(sign ? -m : m, e);
+        let group = Math.floor(e / 3),
+          scale = e - group * 3,
+          val = m * Math.pow(10, scale),
+          mode = S.settings.notation || "scientific";
+        if (mode === "names" && ILLION_NAMES[group])
+          return (
+            sign +
+            val
+              .toFixed(val < 10 ? 2 : val < 100 ? 1 : 0)
+              .replace(/\.0+$|0+$/, "") +
+            " " +
+            ILLION_NAMES[group]
+          );
+        if (mode === "abbr" && ILLION_ABBR[group])
+          return (
+            sign +
+            val
+              .toFixed(val < 10 ? 2 : val < 100 ? 1 : 0)
+              .replace(/\.0+$|0+$/, "") +
+            ILLION_ABBR[group]
+          );
+        if (!S.settings.short && e < 12)
+          return sign + Math.floor(m * Math.pow(10, e)).toLocaleString();
+        return sci(sign ? -m : m, e);
+      }
+      function ageFmt(ms) {
+        let s = Math.floor(ms / 1000),
+          d = Math.floor(s / 86400);
+        s %= 86400;
+        let h = Math.floor(s / 3600);
+        s %= 3600;
+        let m = Math.floor(s / 60);
+        s %= 60;
+        let out = [];
+        if (d) out.push(d + "d");
+        if (h || out.length) out.push(h + "h");
+        if (m || out.length) out.push(m + "m");
+        out.push(s + "s");
+        return out.slice(0, 3).join(" ");
+      }
+      function log(msg, type = "") {
+        if (!S.settings.console) return;
+        S.logs.unshift({ t: Date.now(), msg, type });
+        S.logs = S.logs.slice(0, 80);
+      }
+      function hasSP(p, i) {
+        return !!(S.sp[p] && S.sp[p][i]);
+      }
+      function hasSPX(p, i) {
+        return !!(S.spx[p] && S.spx[p][i]);
+      }
+      function hasHU(id) {
+        return !!S.hu[id];
+      }
+      function hm(i) {
+        if (!H[i - 1]) return false;
+        let baseMet = S.heat >= H[i - 1][0];
+        if (i <= 10) return baseMet && (i <= 10 || hasHU("honored") || hasHU("hell"));
+        if (i === 11) return baseMet;
+        if (i === 12) return baseMet;
+        return baseMet;
+      }
+      function honorUnlocked() {
+        return hasSP(2, 4) || hm(7) || S.honor > 0;
+      }
+      function hardUnlocked() {
+        return S.superprestiges >= 1 || S.heat > 0 || S.hardMode;
+      }
+      function levelBulkUnlocked() {
+        return hasSP(2, 0) || hasSP(2, 3);
+      }
+
+      function ensureMastery() {
+        if (!S.mastery)
+          S.mastery = {
+            unlocked: false,
+            xp: [0, 0, 0, 0],
+            level: [0, 0, 0, 0],
+          };
+        if (!Array.isArray(S.mastery.xp)) S.mastery.xp = [0, 0, 0, 0];
+        if (!Array.isArray(S.mastery.level)) S.mastery.level = [0, 0, 0, 0];
+        if (
+          S.prestiges > 0 ||
+          S.stars > 0 ||
+          S.stats.totalPrestiges > 0 ||
+          S.superprestiges > 0
+        )
+          S.mastery.unlocked = true;
+      }
+      function masteryNeed(level) {
+        return Math.pow(2, level);
+      }
+      function gainMastery(tier, amount) {
+        ensureMastery();
+        if (!S.mastery.unlocked || amount <= 0) return;
+        S.mastery.xp[tier] = safe((S.mastery.xp[tier] || 0) + amount);
+        while (S.mastery.xp[tier] >= masteryNeed(S.mastery.level[tier] || 0)) {
+          S.mastery.xp[tier] -= masteryNeed(S.mastery.level[tier] || 0);
+          S.mastery.level[tier] = (S.mastery.level[tier] || 0) + 1;
+        }
+      }
+      function masteryMult(tier) {
+        ensureMastery();
+        return 1 + (S.mastery.level[tier] || 0) * 0.05;
+      }
+      function masteryRollAmount(chance, count = 1) {
+        if (chance <= 0 || count <= 0) return 0;
+        let guaranteed = Math.floor(chance) * count;
+        let rem = chance % 1;
+        let expected = count * rem;
+        let extra = Math.floor(expected);
+        if (Math.random() < expected - extra) extra++;
+        return guaranteed + extra;
+      }
+      function masteryCurrencyExtraAmount(tier, count = 1) {
+        ensureMastery();
+        return masteryRollAmount((S.mastery.level[tier] || 0) * 0.05, count);
+      }
+      function masteryExtraAmount(tier, count = 1) {
+        ensureMastery();
+        return masteryRollAmount((S.mastery.level[tier] || 0) * 0.01, count);
+      }
+      function prestigeReq() {
+        return 240;
+      }
+      function prestigeHardCapped() {
+        return false;
+      }
+      function wrapLimit() {
+        return 30;
+      }
+      function minLevel() {
+        return hasSP(2, 7) ? 31 : 1;
+      }
+      function fixSkips() {
+        if (S.level < minLevel()) S.level = minLevel();
+        if (hasSP(2, 8) && S.prestiges < 5) S.prestiges = 5;
+      }
+      function capScale() {
+        let cap = 1,
+          scale = 1,
+          power = 1;
+        if (hasSP(1, 4)) {
+          cap *= Math.pow(2, power);
+          scale *= Math.pow(3, power);
+        }
+        if (hasSP(1, 7)) {
+          cap *= Math.pow(2, power);
+          scale *= Math.pow(9, power);
+        }
+        if (hasSPX(1, 1)) {
+          cap *= Math.pow(3, power);
+          scale *= Math.pow(81, power);
+        }
+        return { cap, scale };
+      }
+      function pCap(i) {
+        let b = P[i].cap + (i === 4 && hasSPX(1, 0) ? 3 : 0);
+        if (i === 4 && hm(3)) b += 2;
+        if (i === 4) return Math.floor(b);
+        return Math.floor(b * capScale().cap);
+      }
+      function pCost(i, lvl = S.pu[i]) {
+        let u = P[i];
+        let baseCap = u.cap;
+        let scale = i === 4 ? 1 : capScale().scale;
+        let normalLevels = Math.min(lvl, baseCap);
+        let scaledLevels = Math.max(0, lvl - baseCap);
+        let c = u.base + u.inc * (normalLevels + scaledLevels * scale);
+        if (hasHU("blessing")) c *= 0.98;
+        return Math.max(1, Math.floor(c));
+      }
+      function levelDiscount() {
+        let d = 0;
+        if (!S.hardMode) d += S.pu[4] * 0.01;
+        else {
+          if (hasSPX(1, 0)) d += S.pu[4] * 0.005;
+          if (hm(3)) d += S.pu[4] * 0.0025;
+        }
+        return clamp(d, 0, 0.9);
+      }
+      function getLevelCost(l = S.level) {
+        let base = S.hardMode
+          ? Math.floor(10 * Math.pow(l, 3))
+          : Math.floor(10 * Math.pow(l, 1.4));
+        return Math.max(1, Math.floor(base * (1 - levelDiscount())));
+      }
+      function maxLevel() {
+        if (S.hardMode) return Infinity;
+        if (hm(8) && !S.settings.autoPrestige) return 99999;
+        return prestigeReq();
+      }
+      function interval() {
+        let v = hm(7) ? 25 : 50;
+        if (hasHU("hypersonic")) v /= 1.6;
+        return Math.max(1, v);
+      }
+      function clickBoostCount() {
+        let c = 0;
+        if (S.pu[0] > 0) c++;
+        if (S.pu[1] > 0) c++;
+        [0, 1, 2, 3, 4, 5, 6, 7, 8].forEach((i) => {
+          if (hasSP(0, i)) c++;
+        });
+        if (hasSP(2, 1)) c++;
+        if (hasSPX(0, 0)) c++;
+        [
+          "blessing",
+          "diamond",
+          "nomad",
+          "combo",
+          "virtuoso",
+          "greater",
+          "honored",
+        ].forEach((id) => {
+          if (hasHU(id)) c++;
+        });
+        if (hm(1)) c++;
+        if (S.pu[6] > 0) c++;
+        return c;
+      }
+      function starBoostCount() {
+        let c = 0;
+        if (S.pu[2] > 0) c++;
+        if (S.pu[5] > 0) c++;
+        [0, 1, 3, 4, 5, 6, 7, 8].forEach((i) => {
+          if (hasSP(1, i)) c++;
+        });
+        [2, 5, 6, 8].forEach((i) => {
+          if (hasSP(2, i)) c++;
+        });
+        [
+          "ambition",
+          "climbing",
+          "outstanding",
+          "waxing",
+          "honored",
+          "crystal",
+          "virtuoso",
+        ].forEach((id) => {
+          if (hasHU(id)) c++;
+        });
+        if (hm(2)) c++;
+        if (hm(5)) c++;
+        if (S.pu[6] > 0) c++;
+        return c;
+      }
+      function honorUpgradeCount() {
+        return Object.values(S.hu || {}).filter(Boolean).length;
+      }
+      function steadyPracticeClickBoost() {
+        if (!hasHU("combo")) return 0;
+        let mult = hasHU("virtuoso") ? 0.35 : 0.175;
+        return honorUpgradeCount() * mult;
+      }
+      function quietExpertiseStarBoost() {
+        if (!hasHU("virtuoso")) return 0;
+        return honorUpgradeCount() * 0.2;
+      }
+      function stayingAliveActive() {
+        return hasHU('stayin') && (Date.now() - (S.stats.lastPrestigeTime || 0) < 30000);
+      }
+      function clickGainOne(randomize = true) {
+        let clickerEff = (hasSP(0, 6) ? 2 : 1) * (hasHU("nomad") ? 2 : 1);
+        let base =
+          (hasHU("blessing") ? 2 : 1) +
+          S.level +
+          S.prestiges +
+          S.pu[0] * 3 * clickerEff +
+          Math.floor(S.pu[6] / 25) +
+          (hm(1) ? 25 : 0);
+        let mult = 1;
+        let genEff = S.pu[1] * (hasHU("nomad") ? 2 : 1);
+        mult *= 1 + genEff * 0.01;
+        if (hm(1)) mult *= 1.25;
+        if (hasSP(0, 0)) mult *= 1.15;
+        if (hasSP(0, 1)) mult *= 1.25;
+        if (hasSP(0, 4)) mult *= 2;
+        if (hasSP(0, 5)) mult *= 1 + S.prestiges * 0.1;
+        if (hasSP(0, 7)) mult *= S.hardMode ? 10 : 1.5;
+        if (S.hardMode && hasHU("hell")) mult *= 3;
+        if (hasSPX(0, 0)) mult *= 1 + S.level * 0.01;
+        if (hasHU("diamond")) mult *= 2.5;
+        if (S.pu[6] > 0) mult *= 1 + S.pu[6] * 0.001;
+        mult *= masteryMult(0);
+        if (hasHU("combo")) mult *= 1 + steadyPracticeClickBoost();
+        if (hasHU("greater")) mult *= 1 + 0.5 * clickBoostCount();
+        if (stayingAliveActive()) mult *= 15;
+        let g = base * mult;
+        if (hasSP(0, 2)) {
+          if (randomize) {
+            if (Math.random() < 0.1) g *= 5;
+          } else g *= 1.4;
+        }
+        if (hasSP(0, 8)) g = Math.pow(g, 1.05);
+        return safe(g);
+      }
+      function safe(n) {
+        return !isFinite(n) ? Number.MAX_VALUE / 10 : Math.max(0, n);
+      }
+      function honorMult() {
+        let m = 1;
+        if (hasHU("diamond")) m *= 2;
+        if (hasHU("nomad")) m *= 2;
+        if (hasHU("hypersonic")) m *= 2;
+        if (hasHU("prophecy")) m *= 3;
+        if (hasSPX(2, 1)) m *= 2;
+        if (hm(7)) m *= 2.5;
+        if (hm(12)) m *= 5;
+        if (hasHU("combo")) m *= 1.15;
+        if (hasHU("virtuoso")) m *= 1.3;
+        if (hasHU("stayin")) m *= 2.25;
+        if (hasHU("honored")) m *= 5;
+        if (S.hardMode && hasHU("hell")) m *= 3;
+        if (S.pu[6] > 0) m *= 1 + S.pu[6] * 0.001;
+        return m;
+      }
+      function gainHonor(base, src = "") {
+        if (!honorUnlocked() && base <= 0) return 0;
+        let g = safe(base * honorMult());
+        if (g > 0) {
+          S.honor = safe(S.honor + g);
+          S.stats.totalHonor = safe(S.stats.totalHonor + g);
+          if (src && S.settings.console)
+            log(`<span class="honor">₪</span> ${src}: +${fmt(g)}`);
+        }
+        return g;
+      }
+      function clickEvents() {
+        let e = 1;
+        if (hasSP(0, 3)) {
+          let r = 0;
+          while (r < 5 && Math.random() < 0.5) {
+            e++;
+            r++;
+          }
+        }
+        if (hasSP(2, 1) && Math.random() < 0.125) e++;
+        if (hasHU("honored")) e++;
+        e += masteryExtraAmount(0, 1);
+        return e;
+      }
+      function gainClicks(times = 1, manual = false) {
+        let total = 0,
+          events = 0;
+        for (let t = 0; t < times; t++) {
+          let e = clickEvents();
+          events += e;
+          for (let i = 0; i < e; i++) total += clickGainOne();
+        }
+        S.clicks = safe(S.clicks + total);
+        S.stats.totalClicks = safe(S.stats.totalClicks + total);
+        if (manual) S.stats.manualClicks++;
+        gainMastery(0, events);
+        if (honorUnlocked()) {
+          let h = events;
+          if (hasHU("central") && S.level > 31) {
+            for (let i = 0; i < events; i++) if (Math.random() < 0.25) h++;
+          }
+          gainHonor(h);
+        }
+        maybeCombo();
+        return total;
+      }
+      function maybeCombo() {
+        return;
+        if (!hasHU("combo") || activeCombo) return;
+        if (Math.random() > 0.0005) return;
+        let keys = ["+", "1", ">", "<", "x"];
+        let len = hasHU("virtuoso") ? 3 : 4;
+        activeCombo = {
+          seq: Array.from(
+            { length: len },
+            () => keys[Math.floor(Math.random() * keys.length)],
+          ),
+          points: Array.from({ length: len }, () => ({
+            x: 12 + Math.random() * 76,
+            y: 18 + Math.random() * 64,
+          })),
+          pos: 0,
+          until: Date.now() + 10000,
+        };
+        log('<span class="honor">₪</span> Combo appeared.');
+        renderCombo();
+      }
+      function finishCombo(ok) {
+        if (!activeCombo) return;
+        if (ok) {
+          let prest = 3;
+          if (hasHU("virtuoso")) prest += 3 + Math.floor(Math.random() * 4);
+          S.prestiges += prest;
+          let sp = 0;
+          if (hasHU("virtuoso") && Math.random() < 0.5) {
+            sp = 1;
+            S.superprestiges += 1;
+            let comboMoons = moonGainFor(1);
+            S.moons += comboMoons;
+            S.stats.totalMoons = safe((S.stats.totalMoons || 0) + comboMoons);
+          }
+          gainHonor(5000, "combo");
+          log(
+            `<span class="honor">₪</span> Combo complete: +${prest} prestiges${sp ? `, +${sp} superprestige` : ""}.`,
+          );
+        } else log("Combo expired.");
+        activeCombo = null;
+        renderCombo();
+      }
+      function defenseExtraLevelChance() {
+        return (S.pu[3] * 0.01) / (S.hardMode ? 25 : 1);
+      }
+      function applyLevelGain() {
+        S.level++;
+        S.stats.totalLevels++;
+        gainMastery(1, 1);
+        if (S.hardMode) {
+          let mult = (hasHU("hell") ? 1.5 : 1) * (hasHU("stayin") ? 2.25 : 1);
+          let heatGain = S.level * mult;
+          S.heat = safe(S.heat + heatGain);
+          S.stats.totalHeat = safe(S.stats.totalHeat + heatGain);
+        }
+      }
+      function buyLevel(max = false) {
+        fixSkips();
+        let limit = 1,
+          wantsBulk = (max || S.settings.buyMax) && levelBulkUnlocked();
+        if (wantsBulk) limit = hasSP(2, 3) ? 10000 : hasSP(2, 0) ? 12 : 1;
+        let bought = 0,
+          bonus = 0,
+          cap = maxLevel();
+        while (bought < limit && S.level < cap) {
+          let c = getLevelCost();
+          if (S.clicks < c) break;
+          S.clicks -= c;
+          S.stats.totalSpentClicks = safe((S.stats.totalSpentClicks || 0) + c);
+          applyLevelGain();
+          bought++;
+          let chance = defenseExtraLevelChance();
+          if (chance > 0 && S.level < cap && Math.random() < chance) {
+            applyLevelGain();
+            bonus++;
+          }
+          let masteryLevels =
+            masteryCurrencyExtraAmount(1, 1) + masteryExtraAmount(1, 1);
+          while (masteryLevels > 0 && S.level < cap) {
+            applyLevelGain();
+            bonus++;
+            masteryLevels--;
+          }
+        }
+        if (bought) {
+          log(
+            `<span class="level">LV</span> Bought ${bought} level${bought === 1 ? "" : "s"}${bonus ? `, +${bonus} extra` : ""}.`,
+          );
+          if (S.hardMode)
+            log(`<span class="heat">¤</span> Heat is now ${fmt(S.heat)}.`);
+        }
+        fixSkips();
+        checkAutos();
+        render();
+      }
+      function prestigeExtra() {
+        let starExtra = 0,
+          noStar = 0;
+        if (hasSP(2, 2) && Math.random() < 0.2) starExtra++;
+        return { starExtra, noStar };
+      }
+      function wrappedStarSum(n) {
+        let w = wrapLimit(),
+          start = Math.floor(S.prestiges) % w,
+          cycle = (w * (w + 1)) / 2,
+          full = Math.floor(n / w),
+          rem = n % w,
+          total = full * cycle;
+        for (let k = 0; k < rem; k++) total += ((start + k) % w) + 1;
+        return total;
+      }
+      function starGainFor(n, starMultExtra = 1) {
+        n = Math.max(0, Math.floor(n));
+        let add = S.pu[5] * (hasSPX(2, 0) ? 2 : 1);
+        if (hasSP(1, 1)) add += 10;
+        if (hasSP(1, 5)) add += 25;
+        if (hm(2)) add += 10;
+        if (hm(8)) add += 50;
+        if (hasHU("ambition")) add += 20;
+        let total = wrappedStarSum(n) + n + add * n;
+        let m = masteryMult(2);
+        if (hasSP(1, 0)) m *= 1.1;
+        if (hasSP(1, 3)) m *= 1.5;
+        if (hasSP(1, 8)) m *= 2;
+        if (hm(2)) m *= 1.2;
+        if (hm(8)) m *= 5;
+        if (hm(11)) m *= 7;
+        if (hasHU("ambition")) m *= 1.2;
+        if (hasHU("virtuoso")) m *= 1 + quietExpertiseStarBoost();
+        if (hasHU("crystal")) m *= 1 + 0.25 * starBoostCount();
+        if (hasHU("quickbuy")) m *= 2;
+        if (S.pu[6] > 0) m *= 1 + S.pu[6] * 0.001;
+        m *= starMultExtra;
+        return Math.max(0, Math.floor(safe(total * m)));
+      }
+      function doPrestige(manual = false) {
+        if (S.hardMode || S.level < prestigeReq()) return;
+        if (
+          manual &&
+          S.settings.confirm &&
+          S.settings.confirmPrestige &&
+          !confirm("Prestige now? Clicks and levels reset.")
+        )
+          return;
+        let ex = prestigeExtra(),
+          starN = 1 + ex.starExtra,
+          noStar = ex.noStar,
+          starMult = 1;
+        if (hasHU("outstanding")) {
+          let r = Math.floor(Math.random() * 3);
+          if (r === 0) {
+            starN++;
+            log("Outstanding Occasion gave +1 prestige.");
+          } else if (r === 1) {
+            starMult *= 1.5;
+            log("Outstanding Occasion gave x1.5 ★.");
+          } else {
+            gainHonor(2500, "Outstanding Occasion");
+          }
+        }
+        
+        let mult = 1 + S.pu[2] * 0.005;
+        if (hm(5)) mult += 1;
+        if (hm(11)) mult += 0.7;
+        if (hasHU("climbing")) mult += 1;
+        if (hasHU("honored")) mult += 1;
+        
+        let baseTotal = starN + noStar;
+        let masteryPrestiges = masteryExtraAmount(2, baseTotal);
+        baseTotal += masteryPrestiges;
+        starN += masteryPrestiges;
+        
+        let totalPrest = Math.floor(baseTotal * mult);
+        let finalStarN = Math.floor(starN * mult);
+
+        let kept = hasSPX(0, 1) ? S.clicks * 0.1 : 0;
+        if (hm(6) && !S.settings.autoSuper) {
+          totalPrest = Math.max(0, Math.min(totalPrest, 99999 - S.prestiges));
+          finalStarN = Math.min(finalStarN, totalPrest);
+          if (totalPrest <= 0) {
+            log('<span class="prestige">★</span> Prestige hard cap reached.');
+            return;
+          }
+        }
+        let stars = starGainFor(finalStarN, starMult);
+        S.prestiges += totalPrest;
+        S.stars = safe(S.stars + stars);
+        S.stats.totalStars = safe((S.stats.totalStars || 0) + stars);
+        if (hm(6) && !S.settings.autoSuper)
+          S.prestiges = Math.min(S.prestiges, 99999);
+        S.clicks = kept;
+        let keptLevels = 0;
+        S.level = Math.max(minLevel(), keptLevels);
+        S.stats.lastPrestigeTime = Date.now();
+        S.stats.totalPrestiges += totalPrest;
+        ensureMastery();
+        S.mastery.unlocked = true;
+        gainMastery(2, totalPrest);
+        log(
+          `<span class="prestige">★</span> Prestige: +${fmt(stars)} ★ and +${fmt(totalPrest)} prestige.`,
+        );
+        if (hasSP(2, 6) && Math.random() < 0.01) {
+          let leakMoons = moonGainFor(1);
+          S.superprestiges += 1;
+          S.moons = safe(S.moons + leakMoons);
+          S.stats.totalSuperprestiges += 1;
+          gainMastery(3, 1);
+          S.stats.totalMoons = safe((S.stats.totalMoons || 0) + leakMoons);
+          log(
+            `<span class="super">☾</span> Moon Leak triggered: +1 superprestige and +${fmt(leakMoons)} ☾.`,
+          );
+        }
+        fixSkips();
+        checkAutos();
+        render();
+      }
+      function moonGainFor(n) {
+        let total = 0;
+        for (let i = 1; i <= n; i++) {
+          let next = Math.floor(S.superprestiges) + i;
+          let g = ((next - 1) % 30) + 1;
+          if (hasSP(1, 2)) g++;
+          if (hasSP(1, 6)) g++;
+          if (hasHU("waxing")) g += next <= 10 ? 5 : 2;
+          if (hm(9)) g++;
+          total += g;
+        }
+        let m = masteryMult(3);
+        if (hm(6)) {
+          let spUpgrades = S.sp.flat().filter((x) => x).length + S.spx.flat().filter((x) => x).length;
+          m *= 1 + spUpgrades * 0.02;
+        }
+        if (S.pu[6] > 0) m *= 1 + S.pu[6] * 0.001;
+        return Math.max(0, Math.floor(safe(total * m)));
+      }
+      function doSuper(manual = false) {
+        if (S.hardMode || S.prestiges < 30) return;
+        if (
+          manual &&
+          S.settings.confirm &&
+          S.settings.confirmSuper &&
+          !confirm("Superprestige now? Prestiges, levels, and clicks reset.")
+        )
+          return;
+        let n = 1;
+        if (hasSP(2, 5) && Math.random() < 0.1) n++;
+        if (hasHU("honored")) n++;
+        if (hm(6)) {
+          let spUpgrades = S.sp.flat().filter((x) => x).length + S.spx.flat().filter((x) => x).length;
+          n += masteryRollAmount(spUpgrades * 0.02, 1);
+        }
+        n += masteryExtraAmount(3, n);
+        let moons = moonGainFor(n);
+        S.superprestiges += n;
+        S.moons = safe(S.moons + moons);
+        S.stats.totalMoons = safe((S.stats.totalMoons || 0) + moons);
+        S.prestiges = hasSP(2, 8) ? 5 : 0;
+        S.clicks = 0;
+        S.level = minLevel();
+        S.stats.totalSuperprestiges += n;
+        gainMastery(3, n);
+        log(
+          `<span class="super">☾</span> Superprestige: +${fmt(moons)} ☾ and +${fmt(n)} superprestige.`,
+        );
+        fixSkips();
+        render();
+      }
+      function checkAutos() {
+        if (!S.hardMode && S.level >= prestigeReq()) doPrestige(false);
+        if (!S.hardMode && S.prestiges >= 30) doSuper(false);
+      }
+      function buyP(i) {
+        if (P[i].late && !hm(10)) return;
+        let limit = 1;
+        if (hasSPX(2, 0)) limit = 10000;
+        else if (hasHU("quickbuy")) limit = 31;
+        
+        let bought = 0;
+        while (bought < limit && S.pu[i] < pCap(i)) {
+          let c = pCost(i);
+          if (S.stars < c) break;
+          S.stars -= c;
+          S.stats.totalSpentStars = safe((S.stats.totalSpentStars || 0) + c);
+          S.pu[i]++;
+          bought++;
+        }
+        if (bought)
+          log(`<span class="prestige">★</span> Bought ${P[i].n} x${bought}.`);
+        render();
+      }
+      function spCost(i) {
+        let c = costs[i];
+        if (hm(4) && c >= 3) c = Math.floor(c * 0.75);
+        return Math.max(1, c);
+      }
+      function spxCost(i) {
+        let c = extraCosts[i];
+        if (hm(4) && c >= 3) c--;
+        return c;
+      }
+      function buySP(p, i) {
+        if (S.moons < spCost(i) || hasSP(p, i)) return;
+        let cost = spCost(i);
+        S.moons -= cost;
+        S.stats.totalSpentMoons = safe((S.stats.totalSpentMoons || 0) + cost);
+        S.sp[p][i] = true;
+        log(`<span class="super">☾</span> Bought ${SP[p][i][0]}.`);
+        fixSkips();
+        render();
+      }
+      function buySPX(p, i) {
+        if (!hm(9) || S.moons < spxCost(i) || hasSPX(p, i)) return;
+        let cost = spxCost(i);
+        S.moons -= cost;
+        S.stats.totalSpentMoons = safe((S.stats.totalSpentMoons || 0) + cost);
+        S.spx[p][i] = true;
+        log(`<span class="super">☾</span> Bought ${SPX[p][i][0]}.`);
+        render();
+      }
+      function huUnlocked(u) {
+        let id = u[0],
+          g = u[4];
+        if (id === "earned") return hasHU("hell");
+        if (g === "prestige") return S.prestiges > 0 || S.stars > 0;
+        if (g === "sp30") return S.superprestiges >= 30;
+        if (g === "combo") return hasHU("combo");
+        if (g === "allprior") return HU.slice(0, 13).every((x) => hasHU(x[0]));
+        if (g === "hm10") return hm(10);
+        if (g === "huge") return hasSPX(2, 1);
+        if (g === "final") return hasHU("hell");
+        return honorUnlocked();
+      }
+
+      function honorCost(u) {
+        return Math.max(1, Math.floor(u[2] / 2));
+      }
+      function buyHU(id) {
+        let u = HU.find((x) => x[0] === id);
+        if (!u || hasHU(id) || !huUnlocked(u) || id === "earned") return;
+        let cost = honorCost(u);
+        if (S.honor < cost) return;
+        S.honor -= cost;
+        S.stats.totalSpentHonor = safe((S.stats.totalSpentHonor || 0) + cost);
+        S.hu[id] = true;
+        if (id === "cosmic") S.moons += 15;
+        log(`<span class="honor">₪</span> Bought ${u[1]}.`);
+        render();
+      }
+      function toggleHard() {
+        if (!hardUnlocked()) return;
+        if (
+          S.settings.confirm &&
+          S.settings.confirmHardmode &&
+          !confirm(
+            (S.hardMode ? "Exit" : "Enter") +
+              " hardmode? Level and clicks reset.",
+          )
+        )
+          return;
+        S.hardMode = !S.hardMode;
+        S.level = 1;
+        S.clicks = 0;
+        fixSkips();
+        log(
+          `<span class="heat">¤</span> ${S.hardMode ? "Entered" : "Exited"} hardmode.`,
+        );
+        render();
+      }
+      function save() {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(S));
+          lastSave = Date.now();
+          return true;
+        } catch (e) {
+          console.warn(e);
+          return false;
+        }
+      }
+      function load() {
+        try {
+          let raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return;
+          let data = JSON.parse(raw);
+          S = merge(defaultState(), data);
+          ensureMastery();
+          fixSkips();
+        } catch (e) {
+          console.warn("Save load failed", e);
+        }
+      }
+      function merge(a, b) {
+        for (let k in b) {
+          if (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]))
+            a[k] = merge(a[k] || {}, b[k]);
+          else a[k] = b[k];
+        }
+        return a;
+      }
+      function exportText() {
+        return JSON.stringify(S, null, 2);
+      }
+      function importText(t) {
+        let data = JSON.parse(t.trim());
+        S = merge(defaultState(), data);
+        ensureMastery();
+        fixSkips();
+        save();
+        log("Imported save.");
+        render();
+      }
+      function settingRow(key, label, desc, unlock = true) {
+        if (!unlock) return "";
+        let on = S.settings[key];
+        return `<div class="setting"><div><b>${label}</b><div class="small">${desc}</div></div><button class="switch ${on ? "on" : ""}" data-set="${key}" aria-label="${label}"></button></div>`;
+      }
+      function updateSoundtrack() {
+        if (!soundtrack) soundtrack = new Audio();
+        soundtrack.loop = true;
+        soundtrack.volume = clamp(Number(S.settings.soundVolume) || 0, 0.0, 1);
+        if (S.settings.soundtrack) {
+          if (!soundtrack.src) soundtrack.src = SOUND_URL;
+          if (document.hidden && S.settings.muteHidden) {
+            soundtrack.pause();
+            return;
+          }
+          soundtrack.play().catch(() => {});
+        } else soundtrack.pause();
+      }
+      function volumeRow() {
+        return `<div class="setting rangeRow"><div><b>Soundtrack volume</b><div class="small">Internet stream volume. Soundtrack is off by default.</div><input id="soundVolume" type="range" min="0" max="1" step="0.01" value="${clamp(Number(S.settings.soundVolume) || 0, 0, 1)}"></div><span id="soundVolumePct" class="tag">${Math.round((Number(S.settings.soundVolume) || 0) * 100)}%</span></div>`;
+      }
+      function notationRow() {
+        let v = S.settings.notation || "scientific";
+        return `<div class="setting"><div><b>Notation</b><div class="small">Scientific, full names, or short suffixes. Past e303 always uses scientific.</div></div><select id="notationSelect"><option value="scientific" ${v === "scientific" ? "selected" : ""}>Scientific</option><option value="names" ${v === "names" ? "selected" : ""}>Million, Billion...</option><option value="abbr" ${v === "abbr" ? "selected" : ""}>M/B/T/Qd...</option></select></div>`;
+      }
+      function renderStats() {
+        document.body.classList.toggle("hard-active", S.hardMode);
+        let pKnown = S.prestiges > 0 || S.stars > 0 || S.superprestiges > 0,
+          spKnown = S.superprestiges > 0 || S.moons > 0;
+        let items = [];
+        if (S.hardMode) items.push(["heat", "🔥", "", "Hardmode"]);
+        items.push(
+          ["click", "⚬", fmt(S.clicks), "Clicks"],
+          [
+            "level",
+            "",
+            fmt(S.level) + (S.hardMode ? "" : "/" + fmt(maxLevel())),
+            "Levels",
+          ],
+        );
+        if (pKnown)
+          items.push(["prestige", "", fmt(S.prestiges), "Prestiges"]);
+        if (spKnown)
+          items.push(["super", "", fmt(S.superprestiges), "Superprestiges"]);
+        $("statBar").innerHTML = items
+          .map(
+            (x) =>
+              `<div class="stat"><div class="k">${x[3]}</div><div class="v"><strong><span class="${x[0]}">${`${x[1]} ${x[2]}`.trim()}</span></strong></div></div>`,
+          )
+          .join("");
+        $("minorStats").innerHTML = "";
+        $("minorStats").hidden = true;
+        $("bigClicks").textContent = fmt(S.clicks);
+      }
+      function renderMain() {
+        let g = clickGainOne(false);
+        $("gainLine").innerHTML = S.settings.gainStats
+          ? `Auto Click rate: ${fmt(1000 / interval())}. Single click gain: <b class="click">⚬ ${fmt(g)}</b>.`
+          : `Buy levels manually to increase base gain.`;
+        $("levelInfo").textContent =
+          `Level ${fmt(S.level)}. Next cost ${fmt(getLevelCost())} ⚬. Discount ${Math.round(levelDiscount() * 100)}%.`;
+        let pKnown =
+          S.level >= prestigeReq() ||
+          S.prestiges > 0 ||
+          S.stars > 0 ||
+          S.superprestiges > 0;
+        let spKnown = S.prestiges >= 30 || S.superprestiges > 0 || S.moons > 0;
+        let info = !pKnown
+          ? "Reach the level cap to reveal the next action."
+          : `Prestige requires ${fmt(prestigeReq())} levels.`;
+        if (spKnown) info += ` Superprestige requires 30 prestiges.`;
+        if (S.hardMode) info += " Prestige is disabled in hardmode.";
+        $("resetInfo").innerHTML = info;
+        $("prestigeBtn").hidden =
+          S.hardMode || S.level < prestigeReq() || prestigeHardCapped();
+        $("superBtn").hidden = S.hardMode || S.prestiges < 30;
+        $("hardBtn").hidden = !hardUnlocked();
+        $("prestigeBtn").disabled = $("prestigeBtn").hidden;
+        $("superBtn").disabled = $("superBtn").hidden;
+        $("hardBtn").disabled = !hardUnlocked();
+        $("hardBtn").textContent = S.hardMode
+          ? "Exit hardmode"
+          : "Enter hardmode";
+        $("levelMode").hidden = !levelBulkUnlocked();
+        $("buyLevel").textContent = "Buy level";
+        $("levelMode").textContent =
+          "Mode: " + (S.settings.buyMax ? "bulk" : "1");
+        if ($("levelCost")) $("levelCost").innerHTML =
+          `<span class="click">⚬</span> ${fmt(getLevelCost())}`;
+        if ($("levelDesc")) $("levelDesc").textContent = S.hardMode
+          ? "Hardmode level cost: floor(10 * level ^ 3). Each bought level grants heat equal to the reached level."
+          : "Level cost: floor(10 * level ^ 1.4). Each level grants +1 base click." +
+            (pKnown ? " Each prestige also grants +1 base click." : "");
+        let res = [`<span class="tag click">⚬ ${fmt(S.clicks)}</span>`];
+        if (S.stars > 0 || S.prestiges > 0 || S.superprestiges > 0)
+          res.push(`<span class="tag prestige">★ ${fmt(S.stars)}</span>`);
+        if (S.moons > 0 || S.superprestiges > 0)
+          res.push(`<span class="tag super">☾ ${fmt(S.moons)}</span>`);
+        if (honorUnlocked())
+          res.push(`<span class="tag honor">₪ ${fmt(S.honor)}</span>`);
+        if (hardUnlocked() || S.heat > 0)
+          res.push(`<span class="tag heat">¤ ${fmt(S.heat)}</span>`);
+        $("resourceList").innerHTML = res.join("");
+      }
+      function renderPrestigeShop() {
+        let unlocked = S.stars > 0 || S.prestiges > 0 || S.superprestiges > 0;
+        $("prestigeShopWrap").hidden = !unlocked;
+        if ($("prestigeWallet"))
+          $("prestigeWallet").innerHTML =
+            `Available: <span class="prestige">★ ${fmt(S.stars)}</span>`;
+        let html = "";
+        P.forEach((u, i) => {
+          if (u.late && !hm(10)) return;
+          if (S.settings.hideMaxed && S.pu[i] >= pCap(i)) return;
+          let lvl = S.pu[i],
+            cap = pCap(i),
+            cost = pCost(i);
+          html += `<div class="upgrade ${lvl >= cap ? "maxed" : ""}"><div class="uhead"><div><div class="uname prestige">${u.icon} ${u.n}</div><div class="small">Level ${fmt(lvl)} / ${fmt(cap)}</div></div><span class="tag prestige">★ ${fmt(cost)}</span></div><div class="udesc">${u.d}</div><div class="meta"><span class="tag">After-cap scaling x${fmt(i === 4 ? 1 : capScale().scale)}</span><span class="tag">Cap ${fmt(cap)}</span></div><button class="btn prestigeBtn" onclick="buyP(${i})" ${S.stars < cost || lvl >= cap ? "disabled" : ""}>Buy${hasSPX(2, 0) ? " max" : ""}</button></div>`;
+        });
+        $("prestigeShop").innerHTML =
+          html ||
+          '<div class="notice">No visible prestige upgrades right now.</div>';
+      }
+      function renderSuperShop() {
+        let unlocked = S.superprestiges >= 1 || S.moons > 0;
+        $("superShopWrap").hidden = !unlocked;
+        if ($("superWallet"))
+          $("superWallet").innerHTML =
+            `Available: <span class="super">☾ ${fmt(S.moons)}</span>`;
+        let html = "";
+        for (let p = 0; p < 3; p++) {
+          html += `<div class="card"><div class="title super">Path ${p + 1}</div><div class="grid" style="grid-template-columns:1fr">`;
+          for (let i = 0; i < 9; i++) {
+            let visible = i === 0 || hasSP(p, i - 1);
+            if (!visible) continue;
+            let b = hasSP(p, i),
+              c = spCost(i),
+              d = SP[p][i];
+            html += `<div class="upgrade ${b ? "maxed" : ""}"><div class="uhead"><div class="uname super">☾ ${d[0]}</div><span class="tag super">☾ ${fmt(c)}</span></div><div class="udesc">${d[1]}</div><button class="btn superBtn" onclick="buySP(${p},${i})" ${b || S.moons < c ? "disabled" : ""}>${b ? "Bought" : "Buy"}</button></div>`;
+          }
+          if (hm(9) && SP[p].every((_, i) => hasSP(p, i))) {
+            for (let i = 0; i < 2; i++) {
+              let visible = i === 0 || hasSPX(p, i - 1);
+              if (!visible) continue;
+              let b = hasSPX(p, i),
+                c = spxCost(i),
+                d = SPX[p][i];
+              html += `<div class="upgrade ${b ? "maxed" : ""}"><div class="uhead"><div class="uname super">☾ ${d[0]}</div><span class="tag super">☾ ${fmt(c)}</span></div><div class="udesc">${d[1]}</div><button class="btn superBtn" onclick="buySPX(${p},${i})" ${b || S.moons < c ? "disabled" : ""}>${b ? "Bought" : "Buy"}</button></div>`;
+            }
+          }
+          html += "</div></div>";
+        }
+        $("superShop").innerHTML = html;
+      }
+      function renderHonorShop() {
+        let unlocked = honorUnlocked();
+        $("honorShopWrap").hidden = !unlocked;
+        if ($("honorWallet"))
+          $("honorWallet").innerHTML =
+            `Available: <span class="honor">₪ ${fmt(S.honor)}</span>`;
+        let html = "";
+        HU.forEach((u) => {
+          let id = u[0],
+            can = huUnlocked(u);
+          if (!can) return;
+          let b = hasHU(id),
+            cost = honorCost(u),
+            disabled = b || S.honor < cost || id === "earned";
+          html += `<div class="upgrade ${b ? "maxed" : ""}"><div class="uhead"><div class="uname honor">₪ ${u[1]}</div><span class="tag honor">₪ ${fmt(cost)}</span></div><div class="udesc">${u[3]}</div><button class="btn" onclick="buyHU('${id}')" ${disabled ? "disabled" : ""}>${id === "earned" ? "WIP" : b ? "Bought" : "Buy"}</button></div>`;
+        });
+        $("honorShop").innerHTML =
+          html ||
+          '<div class="notice">Honor shop is locked. Reach the Honor Gate superprestige upgrade or heat milestone 7.</div>';
+      }
+      function renderMastery() {
+        ensureMastery();
+        let unlocked = S.mastery.unlocked;
+        if ($("masteryTab")) $("masteryTab").hidden = !unlocked;
+        if (!unlocked) {
+          if ($("masteryGrid")) $("masteryGrid").innerHTML = "";
+          return;
+        }
+        const names = ["Clicks", "Levels", "Prestiges", "Superprestiges"];
+        const icons = ["⚬", "LV", "PR", "SP"];
+        const classes = ["click", "level", "prestige", "super"];
+        const gainNames = [
+          "click gain",
+          "more levels",
+          "star gain",
+          "moon gain",
+        ];
+        const extraNames = [
+          "extra click chance",
+          "extra level chance",
+          "extra prestige chance",
+          "extra superprestige chance",
+        ];
+        const effects = [
+          "More clicks and chance for extra click events.",
+          "More levels and chance for extra levels.",
+          "More stars and chance for extra prestiges.",
+          "More moons and chance for extra superprestiges.",
+        ];
+        let visible = [0, 1, 2, 3];
+        $("masteryGrid").innerHTML = visible
+          .map((i) => {
+            let name = names[i];
+            let level = S.mastery.level[i] || 0;
+            let xp = S.mastery.xp[i] || 0;
+            let need = masteryNeed(level);
+            let pct = clamp((xp / need) * 100, 0, 100);
+            let gainBonus = fmt(level * 5);
+            let extraBonus = fmt(level);
+            return `<div class="upgrade"><div class="uhead"><div><div class="uname ${classes[i]}">${icons[i]} ${name} mastery</div><div class="small">Level ${fmt(level)}</div></div><span class="tag ${classes[i]}">${fmt(xp)} / ${fmt(need)} XP</span></div><div class="udesc">${effects[i]}</div><div class="meta"><span class="tag">+${gainBonus}% ${gainNames[i]}</span><span class="tag">+${extraBonus}% ${extraNames[i]}</span></div><div class="milestone"><div style="height:8px;border-radius:99px;background:#222;overflow:hidden"><div style="height:100%;width:${pct}%;background:currentColor" class="${classes[i]}"></div></div></div></div>`;
+          })
+          .join("");
+      }
+      function renderHard() {
+        let show = hardUnlocked() || S.heat > 0;
+        if ($("hardmodeTab")) $("hardmodeTab").hidden = !show;
+        $("hardWrap").hidden = !show;
+        if ($("heatWallet"))
+          $("heatWallet").innerHTML =
+            `Current: <span class="heat">¤ ${fmt(S.heat)}</span>`;
+        let html = "";
+        H.forEach((m, i) => {
+          let done = hm(i + 1);
+          html += `<div class="milestone ${done ? "done" : ""}"><div class="uhead"><b class="heat">¤ ${fmt(m[0])}</b><span class="tag">${done ? "active" : "locked"}</span></div><div class="small">${i + 1}. ${m[1]}</div></div>`;
+        });
+        $("hardMilestones").innerHTML = html;
+      }
+
+      function baseClickValue() {
+        let clickerEff = (hasSP(0, 6) ? 2 : 1) * (hasHU("nomad") ? 2 : 1);
+        return (
+          (hasHU("blessing") ? 2 : 1) +
+          S.level +
+          S.prestiges +
+          S.pu[0] * 3 * clickerEff +
+          Math.floor(S.pu[6] / 25) +
+          (hm(1) ? 25 : 0)
+        );
+      }
+      function approxClickMultiplier() {
+        return clickGainOne(false) / Math.max(1, baseClickValue());
+      }
+      function approxStarMultiplier() {
+        let before = wrappedStarSum(1) + 1;
+        return starGainFor(1) / Math.max(1, before);
+      }
+      function formatStatValue(value) {
+        return typeof value === "number" ? fmt(value) : value;
+      }
+      function renderContent() {
+        let pKnown = S.prestiges > 0 || S.stars > 0 || S.superprestiges > 0,
+          spKnown = S.superprestiges > 0 || S.moons > 0;
+        let scale = capScale();
+        let rows = [
+          ["Current clicks", S.clicks, "click"],
+          ["Current levels", S.level, "level"],
+          ["Total clicks", S.stats.totalClicks, "click"],
+          ["Total levels", S.stats.totalLevels, "level"],
+          ["Clicks spent on levels", S.stats.totalSpentClicks || 0, "click"],
+          ["Base click gain", baseClickValue(), "click"],
+          ["Click multiplier", "x" + fmt(approxClickMultiplier()), "click"],
+          ["Single click gain", clickGainOne(false), "click"],
+          ["Auto clicks/sec", 1000 / interval(), "click"],
+          ["Click interval", fmt(interval()) + "ms", "click"],
+          [
+            "Level discount",
+            Math.round(levelDiscount() * 10000) / 100 + "%",
+            "level",
+          ],
+          [
+            "Defense extra level chance",
+            Math.round(defenseExtraLevelChance() * 10000) / 100 + "%",
+            "level",
+          ],
+        ];
+        if (pKnown) {
+          rows.push(
+            ["Current prestiges", S.prestiges, "prestige"],
+            ["Current stars", S.stars, "prestige"],
+            ["Total prestiges", S.stats.totalPrestiges, "prestige"],
+            ["Total stars", S.stats.totalStars || 0, "prestige"],
+            ["Stars spent", S.stats.totalSpentStars || 0, "prestige"],
+            ["Star multiplier", "x" + fmt(approxStarMultiplier()), "prestige"],
+            ["Prestige cap multiplier", "x" + fmt(scale.cap), "prestige"],
+            ["Prestige cost scaling", "x" + fmt(scale.scale), "prestige"],
+            ["Prestige wrap", wrapLimit(), "prestige"],
+          );
+        }
+        if (spKnown) {
+          rows.push(
+            ["Current superprestiges", S.superprestiges, "super"],
+            ["Current moons", S.moons, "super"],
+            ["Total superprestiges", S.stats.totalSuperprestiges, "super"],
+            ["Total moons", S.stats.totalMoons || 0, "super"],
+            ["Moons spent", S.stats.totalSpentMoons || 0, "super"],
+          );
+        }
+        if (honorUnlocked()) {
+          rows.push(
+            ["Current honor", S.honor, "honor"],
+            ["Total honor", S.stats.totalHonor, "honor"],
+            ["Honor spent", S.stats.totalSpentHonor || 0, "honor"],
+            ["Honor multiplier", "x" + fmt(honorMult()), "honor"],
+          );
+        }
+        if (hardUnlocked() || S.heat > 0) {
+          rows.push(
+            ["Current heat", S.heat, "heat"],
+            ["Total heat", S.stats.totalHeat, "heat"],
+            ["Hardmode", S.hardMode ? "active" : "inactive", "heat"],
+          );
+        }
+        if (S.mastery && S.mastery.unlocked) {
+          rows.push(
+            ["Click mastery", "Lv " + fmt(S.mastery.level[0] || 0), "click"],
+            ["Level mastery", "Lv " + fmt(S.mastery.level[1] || 0), "level"],
+            [
+              "Prestige mastery",
+              "Lv " + fmt(S.mastery.level[2] || 0),
+              "prestige",
+            ],
+            ["Super mastery", "Lv " + fmt(S.mastery.level[3] || 0), "super"],
+          );
+        }
+        rows.push(
+          ["Save age", ageFmt(Date.now() - S.stats.started), ""],
+          ["Manual clicks", S.stats.manualClicks, "click"],
+          ["Visible logs", S.logs.length, ""],
+        );
+        $("statDetails").innerHTML = rows
+          .map(
+            (x) =>
+              `<div class="milestone"><b class="${x[2]}">${x[0]}</b><div>${formatStatValue(x[1])}</div></div>`,
+          )
+          .join("");
+        let f = S.settings.formulas
+          ? `Normal level cost: floor(10 * level ^ 1.4). Hardmode level cost: floor(10 * level ^ 3.5).`
+          : "Formula text is hidden in settings.";
+        if (S.settings.formulas && pKnown)
+          f += ` Prestige stars start with +1 base, so prestige 1 gives 2 ★. Stars use <span class="tip" data-tip="Wrap means prestige star gain cycles back after the listed prestige count.">wrap</span> ${wrapLimit()}, then all star multipliers apply. Prestiges also add base click gain.`;
+        if (S.settings.formulas)
+          f += ` Prestige upgrade cost scaling only applies after the original cap is passed. Different multipliers multiply each other, so x2 and x3 become x6.`;
+        $("formulaBox").innerHTML = f;
+        let logs = S.logs
+          .map(
+            (l) =>
+              `<div class="log"><span class="small">${new Date(l.t).toLocaleTimeString()}</span> ${l.msg}</div>`,
+          )
+          .join("");
+        $("console").innerHTML =
+          logs ||
+          '<div class="small">Console is empty. Actions, gains, and milestones appear here.</div>';
+      }
+      function renderGuide() {
+        let parts = [];
+        parts.push(
+          `<p><b>Core loop:</b> the game runs at ${fmt(1000 / interval())} automatic clicks per second. Base interval is 50ms, but multipliers and milestones can reduce it. Click gain starts from levels (Base Click = 1 + Level + Prestige + Upgrades), then multipliers are applied multiplicatively.</p>`,
+        );
+        parts.push(
+          S.settings.formulas
+            ? `<p><b>Levels:</b> normal level cost is <code>floor(10 * level ^ 1.4) * (1 - discount)</code>. In hardmode it is <code>floor(10 * level ^ 3)</code>. Each level gives +1 base click.</p>`
+            : `<p><b>Levels:</b> each level gives +1 base click. Level formulas are hidden by settings.</p>`,
+        );
+        if (S.stars > 0 || S.prestiges > 0 || S.level >= prestigeReq()) {
+          parts.push(
+            `<p><b class="prestige">Prestige:</b> requires ${fmt(prestigeReq())} levels. Formula: <code>Stars = (Sum(1 to N) + N + (BaseStarUpgrade * N)) * Multipliers</code> where N is prestige gain. Every prestige adds +1 base click.</p>`,
+          );
+          parts.push(
+            `<p><b class="prestige">Prestige Multipliers:</b> Upgrades like "Climbing the Ranks" and milestones add flat multipliers to your prestige gain event. If you have +1 from a milestone and +1 from an upgrade, your prestige gain is tripled (x3).</p>`,
+          );
+          parts.push(
+            `<p><b class="prestige">Star <span class="tip" data-tip="Wrap means the star gain cycle restarts after this amount.">wrap</span>:</b> star gain cycles with a wrap of ${wrapLimit()}. This keeps star gain from scaling too fast, but multipliers can still explode it.</p>`,
+          );
+        }
+        if (S.superprestiges > 0 || S.moons > 0 || S.prestiges >= 30) {
+          parts.push(
+            `<p><b class="super">Superprestige:</b> 30 prestiges grant ☾. Cost per path: 1, 2, 3, 3, 5, 10, 20, 40, 80. Each superprestige upgrade owned increases moon gain by 2% (Milestone 6).</p>`,
+          );
+          parts.push(
+            `<p><b class="super">Moon Gain:</b> Base moon gain follows a wrap of 30, but is heavily modified by upgrades and hardmode milestones. Owning more superprestige upgrades directly buffs your moon production efficiency.</p>`,
+          );
+        }
+        if (hardUnlocked()) {
+          parts.push(
+            `<p><b class="heat">Hardmode:</b> disables prestige and uses <code>floor(10 * level ^ 3)</code> for costs. Each hardmode level bought grants heat equal to <code>ReachedLevel * Multipliers</code>. Heat unlocks milestones that provide massive permanent buffs.</p>`,
+          );
+        }
+        if (honorUnlocked()) {
+          parts.push(
+            `<p><b class="honor">Honor:</b> ₪ is gained from every click event. Honor Multiplier is increased by upgrades like Diamond Refinement (2x) and Milestone 12 (5x). Total Multiplier = <code>1 * (Upgrades) * (Milestones)</code>.</p>`,
+          );
+        }
+        parts.push(
+          `<p><b>Mastery:</b> Performing actions in a tier (clicking, leveling, etc) grants XP. Each Mastery level grants +5% efficiency and +1% chance for an extra event of that tier.</p>`,
+        );
+        parts.push(
+          `<p><b>Stats tab:</b> check the Stats tab for multipliers, click rate, and mastery levels.</p>`,
+        );
+        $("guideText").innerHTML = parts.join("");
+      }
+      function renderSettings() {
+        document.body.classList.toggle("no-anim", !S.settings.animations);
+        document.body.classList.toggle("compact", S.settings.compact);
+        document.body.classList.toggle("anim", S.settings.animations);
+        document.body.classList.toggle(
+          "high-contrast",
+          S.settings.highContrast,
+        );
+        document.body.classList.toggle("no-glow", !S.settings.buttonGlow);
+        document.body.classList.toggle("dense-stats", S.settings.denseStats);
+        document
+          .querySelector(".top")
+          .classList.toggle("unsticky", !S.settings.stickyHeader);
+        let pKnown = S.prestiges > 0 || S.stars > 0 || S.superprestiges > 0;
+        let spKnown = S.superprestiges > 0 || S.moons > 0;
+        let html = "";
+        html += settingRow("autosave", "Autosave", "Save every few seconds.");
+        html += settingRow(
+          "showSaveTime",
+          "Save messages",
+          "Show save/import status text.",
+        );
+        html += settingRow(
+          "animations",
+          "Animations",
+          "Hover and sheen animations.",
+        );
+        html += settingRow(
+          "buttonGlow",
+          "Button glow",
+          "Enable button hover brightness.",
+        );
+        html += settingRow(
+          "compact",
+          "Compact cards",
+          "Use smaller upgrade cards.",
+        );
+        html += settingRow(
+          "denseStats",
+          "Dense stats",
+          "Use tighter stat cards.",
+        );
+        html += settingRow(
+          "highContrast",
+          "High contrast",
+          "Brighter text and borders.",
+        );
+        html += settingRow(
+          "stickyHeader",
+          "Sticky header",
+          "Keep stats pinned while scrolling.",
+        );
+        html += settingRow(
+          "console",
+          "Console logs",
+          "Log purchases, resets, and rewards.",
+        );
+        html += settingRow(
+          "gainStats",
+          "Gain stats",
+          "Show estimated gain details.",
+        );
+        html += settingRow(
+          "formulas",
+          "Formula text",
+          "Show formulas in guide and stats panels.",
+        );
+        html += settingRow(
+          "confirm",
+          "Confirm warnings",
+          "Master switch for warning popups.",
+        );
+        html += settingRow(
+          "confirmHardmode",
+          "Hardmode warning",
+          "Ask before entering or exiting hardmode.",
+          hardUnlocked(),
+        );
+        html += settingRow(
+          "confirmPrestige",
+          "Prestige warning",
+          "Ask before manual prestige.",
+          pKnown,
+        );
+        html += settingRow(
+          "confirmSuper",
+          "Superprestige warning",
+          "Ask before manual superprestige.",
+          spKnown,
+        );
+        html += settingRow(
+          "confirmImport",
+          "Confirm imports",
+          "Ask before replacing the current save.",
+        );
+        html += settingRow(
+          "buyMax",
+          "Default bulk levels",
+          "The level button uses affordable bulk buying when available.",
+          levelBulkUnlocked(),
+        );
+        html += settingRow(
+          "hideMaxed",
+          "Hide maxed upgrades",
+          "Maxed upgrades are display: none.",
+        );
+        html += settingRow(
+          "short",
+          "Scientific numbers",
+          "Use 1.23e6 style formatting.",
+        );
+        html += notationRow();
+        html += settingRow(
+          "reduced",
+          "Reduced visuals",
+          "Slower visual refresh. Gameplay stays at full speed.",
+        );
+        html += settingRow(
+          "soundtrack",
+          "Soundtrack",
+          "Stream an external soundtrack. Off by default.",
+        );
+        html += volumeRow();
+        html += settingRow(
+          "muteHidden",
+          "Mute when tab hidden",
+          "Pause the soundtrack when this tab is hidden.",
+        );
+        $("settingsGrid").innerHTML = html;
+        if ($("soundVolume"))
+          $("soundVolume").oninput = (e) => {
+            S.settings.soundVolume = Number(e.target.value);
+            if ($("soundVolumePct"))
+              $("soundVolumePct").textContent =
+                Math.round(S.settings.soundVolume * 100) + "%";
+            updateSoundtrack();
+            save();
+          };
+        if ($("notationSelect"))
+          $("notationSelect").onchange = (e) => {
+            S.settings.notation = e.target.value;
+            render();
+            save();
+          };
+        updateSoundtrack();
+      }
+      function renderCombo() {
+        let box = $("comboBox");
+        if (!activeCombo) {
+          box.style.display = "none";
+          return;
+        }
+        if (Date.now() > activeCombo.until) {
+          finishCombo(false);
+          return;
+        }
+        box.style.display = "block";
+        let left = Math.ceil((activeCombo.until - Date.now()) / 1000);
+        $("comboText").textContent =
+          `Tap the highlighted points in order. ${activeCombo.pos + 1}/${activeCombo.points.length}. ${left}s left.`;
+        let point = activeCombo.points[activeCombo.pos];
+        $("comboKeys").innerHTML =
+          `<div class="comboArena" onclick="comboPress('miss')"><button class="comboTarget" style="left:${point.x}%;top:${point.y}%" onclick="event.stopPropagation();comboPress('point')">${activeCombo.pos + 1}</button></div>`;
+      }
+      function comboPress(k) {
+        if (!activeCombo) return;
+        if (k === "point") {
+          activeCombo.pos++;
+          if (activeCombo.pos >= activeCombo.points.length) finishCombo(true);
+        } else finishCombo(false);
+        renderCombo();
+      }
+
+      function renderFolds() {
+        if (!S.ui) S.ui = { folds: {} };
+        const foldMap = {
+          levelShop: "levelShopBody",
+          prestigeShop: "prestigeShopBody",
+          superShop: "superShopBody",
+          honorShop: "honorShopBody",
+          hardShop: "hardShopBody",
+        };
+        Object.entries(foldMap).forEach(([key, id]) => {
+          let body = $(id);
+          if (!body) return;
+          let folded = !!S.ui.folds[key];
+          body.classList.toggle("folded", folded);
+          document.querySelectorAll(`[data-fold="${key}"]`).forEach((btn) => {
+            btn.textContent = folded ? "Unfold" : "Fold";
+          });
+        });
+      }
+      function render() {
+        fixSkips();
+        renderStats();
+        renderMain();
+        renderPrestigeShop();
+        renderMastery();
+        renderSuperShop();
+        renderHonorShop();
+        renderHard();
+        renderContent();
+        renderGuide();
+        renderSettings();
+        renderCombo();
+        renderFolds();
+      }
+      let tickAcc = 0,
+        lastTick = performance.now(),
+        lastUi = 0,
+        lastMainUi = 0;
+      function loop() {
+        let now = performance.now(),
+          dt = now - lastTick;
+        lastTick = now;
+        tickAcc += dt;
+        let step = interval(),
+          ticks = Math.min(200, Math.floor(tickAcc / step));
+        if (ticks > 0) {
+          tickAcc -= ticks * step;
+          gainClicks(ticks, false);
+          checkAutos();
+        }
+        if (S.settings.autosave && Date.now() - lastSave > 5000) save();
+        let statEvery = S.settings.reduced ? 120 : 50;
+        if (now - lastUi > statEvery) {
+          lastUi = now;
+          if (activeCombo) renderCombo();
+          renderStats();
+        }
+        let mainEvery = S.settings.reduced ? 260 : 150;
+        if (now - lastMainUi > mainEvery) {
+          lastMainUi = now;
+          renderMain();
+          if (currentTab === "content") renderContent();
+        }
+      }
+      function closeMenu() {
+        if ($("tabs")) $("tabs").classList.remove("open");
+        if ($("drawerOverlay")) $("drawerOverlay").classList.remove("show");
+      }
+      function openMenu() {
+        if ($("tabs")) $("tabs").classList.add("open");
+        if ($("drawerOverlay")) $("drawerOverlay").classList.add("show");
+      }
+      function bind() {
+        if ($("menuBtn"))
+          $("menuBtn").onclick = () => {
+            $("tabs").classList.contains("open") ? closeMenu() : openMenu();
+          };
+        if ($("drawerOverlay")) $("drawerOverlay").onclick = closeMenu;
+        document.querySelectorAll(".tab").forEach(
+          (b) =>
+            (b.onclick = () => {
+              document
+                .querySelectorAll(".tab")
+                .forEach((x) => x.classList.remove("active"));
+              document
+                .querySelectorAll(".pane")
+                .forEach((x) => x.classList.remove("active"));
+              b.classList.add("active");
+              $(b.dataset.tab).classList.add("active");
+              currentTab = b.dataset.tab;
+              closeMenu();
+              render();
+            }),
+        );
+        $("manualClick").onclick = () => {
+          let now = Date.now();
+          if (now - lastManualClickTime < 50) return;
+          lastManualClickTime = now;
+          gainClicks(1, true);
+          render();
+        };
+        $("buyLevel").onclick = () => buyLevel(false);
+        $("levelMode").onclick = () => {
+          S.settings.buyMax = !S.settings.buyMax;
+          render();
+        };
+        $("prestigeBtn").onclick = () => doPrestige(true);
+        $("superBtn").onclick = () => doSuper(true);
+        $("hardBtn").onclick = toggleHard;
+        $("clearLogs").onclick = () => {
+          S.logs = [];
+          render();
+        };
+        $("saveNow").onclick = () => {
+          save();
+          $("saveText").value = "Saved at " + new Date().toLocaleTimeString();
+        };
+        $("exportSave").onclick = () => {
+          let txt = exportText();
+          $("saveText").value = txt;
+          let a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" }));
+          a.download = "plus-one-clicker-save.txt";
+          a.click();
+          URL.revokeObjectURL(a.href);
+        };
+        $("copySave").onclick = async () => {
+          let txt = exportText();
+          $("saveText").value = txt;
+          try {
+            await navigator.clipboard.writeText(txt);
+            log("Copied export text.");
+          } catch (e) {
+            log("Copy failed. Select the text manually.");
+          }
+          render();
+        };
+        $("importSave").onclick = () => {
+          try {
+            if (
+              S.settings.confirmImport &&
+              !confirm("Import save and replace current progress?")
+            )
+              return;
+            importText($("saveText").value);
+          } catch (e) {
+            alert("Import failed. Paste a valid +1 Clicker export.");
+          }
+        };
+        $("importFile").onchange = (e) => {
+          let f = e.target.files[0];
+          if (!f) return;
+          let r = new FileReader();
+          r.onload = () => {
+            $("saveText").value = r.result;
+          };
+          r.readAsText(f);
+        };
+        $("wipeSave").onclick = () => {
+          if (confirm("Delete all progress?")) {
+            localStorage.removeItem(SAVE_KEY);
+            S = defaultState();
+            log("Save wiped.");
+            render();
+            save();
+          }
+        };
+        document.body.addEventListener("click", (e) => {
+          let fold = e.target.closest("[data-fold]");
+          if (fold) {
+            if (!S.ui) S.ui = { folds: {} };
+            let key = fold.dataset.fold;
+            S.ui.folds[key] = !S.ui.folds[key];
+            renderFolds();
+            save();
+            return;
+          }
+          let s = e.target.closest("[data-set]");
+          if (!s) return;
+          let k = s.dataset.set;
+          S.settings[k] = !S.settings[k];
+          render();
+          save();
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeMenu();
+        });
+        window.addEventListener("beforeunload", save);
+      }
+      load();
+      bind();
+      log("Welcome to +1 Clicker.");
+      render();
+      setInterval(loop, 10);
+      document.addEventListener("visibilitychange", updateSoundtrack);
+    </script>
+  <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0e3b615bf12d0eb',t:'MTc4MTg4NDQ1NQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; visibility: hidden;" src="./clickercurent_files/saved_resource.html"></iframe>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0f1ae82df13526b',t:'MTc4MjAzMDk0NQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
